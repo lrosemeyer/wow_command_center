@@ -1,137 +1,311 @@
-<section id="dungeon-app" data-source="./dungeons.json">
-  <nav class="dungeon-tabs" role="tablist">
-    <button type="button" data-view="checklist" class="active">Pre-Dungeon Checklist</button>
-    <button type="button" data-view="guide">Dungeon Guide</button>
-  </nav>
-
-  <div class="dungeon-controls">
-    <label for="dungeon-select">Dungeon:</label>
-    <select id="dungeon-select"></select>
-    <button type="button" id="reset-dungeon-checks">Reset Dungeon Checks</button>
-  </div>
-
-  <div id="dungeon-view"></div>
-</section>
-
-<script>
-(() => {
-  const STORAGE_KEY = 'wow_companion_v1_checks';
-  const app = document.getElementById('dungeon-app');
-  const select = document.getElementById('dungeon-select');
-  const viewEl = document.getElementById('dungeon-view');
-  const resetBtn = document.getElementById('reset-dungeon-checks');
-  const tabButtons = [...app.querySelectorAll('[data-view]')];
-
-  let dungeons = [];
-  let activeDungeonId = '';
-  let activeView = 'checklist';
-  let checks = {};
-
-  try {
-    checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-  } catch {
-    checks = {};
-  }
-
-  function saveChecks() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(checks));
-  }
-
-  function currentDungeon() {
-    return dungeons.find(d => d.id === activeDungeonId) || dungeons[0];
-  }
-
-  function render() {
-    const d = currentDungeon();
-    if (!d) return;
-
-    tabButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.view === activeView));
-
-    if (activeView === 'checklist') {
-      const items = d.checklist || [];
-      const doneCount = items.filter(item => Boolean(checks[`${d.id}:${item.id}`])).length;
-
-      viewEl.innerHTML = `
-        <h3>${d.name} — Pre-Dungeon Checklist (${doneCount}/${items.length})</h3>
-        <p>Quests, gear targets, supplies, and bot prep before pulling.</p>
-        <ul class="checklist-list">
-          ${items.map(item => {
-            const key = `${d.id}:${item.id}`;
-            const checked = Boolean(checks[key]);
-            return `
-              <li>
-                <label>
-                  <input type="checkbox" data-key="${key}" ${checked ? 'checked' : ''}>
-                  <strong>[${item.category || item.type || 'Prep'}]</strong> ${item.label}
-                  ${item.detail ? `<small>— ${item.detail}</small>` : ''}
-                </label>
-              </li>
-            `;
-          }).join('')}
-        </ul>
-      `;
-    } else {
-      const steps = [...(d.guide || [])].sort((a, b) => (a.order || 0) - (b.order || 0));
-      const sourceNote = d.source === 'standard'
-        ? 'Standard 1.12.1 routing (not from uploaded PDFs).'
-        : 'Dungeon walkthrough steps.';
-
-      viewEl.innerHTML = `
-        <h3>${d.name} — Dungeon Guide</h3>
-        <p>${sourceNote}</p>
-        <ol class="guide-list">
-          ${steps.map(step => `
-            <li>
-              <strong>${step.name}</strong>
-              <p>${step.summary}</p>
-            </li>
-          `).join('')}
-        </ol>
-      `;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanilla WoW 1.12.1 Dungeon Companion</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel-2: #1e232d;
+      --text: #e6e8ee;
+      --muted: #a2a9b8;
+      --gold: #d4af37;
+      --border: #2c3342;
+      --accent: #4e8df5;
     }
-  }
 
-  viewEl.addEventListener('change', (e) => {
-    const input = e.target.closest('input[type="checkbox"][data-key]');
-    if (!input) return;
-    checks[input.dataset.key] = input.checked;
-    saveChecks();
-    render();
-  });
+    * {
+      box-sizing: border-box;
+    }
 
-  select.addEventListener('change', () => {
-    activeDungeonId = select.value;
-    render();
-  });
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+    }
 
-  tabButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeView = btn.dataset.view;
-      render();
-    });
-  });
+    #dungeon-app {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
 
-  resetBtn.addEventListener('click', () => {
-    const d = currentDungeon();
-    if (!d) return;
-    Object.keys(checks).forEach(k => {
-      if (k.startsWith(`${d.id}:`)) delete checks[k];
-    });
-    saveChecks();
-    render();
-  });
+    .dungeon-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
 
-  (async () => {
-    const res = await fetch(app.dataset.source || './dungeons.json', { cache: 'no-store' });
-    const data = await res.json();
-    dungeons = Array.isArray(data) ? data : (data.dungeons || []);
-    activeDungeonId = dungeons[0]?.id || '';
+    .dungeon-header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--gold);
+    }
 
-    select.innerHTML = dungeons.map(d =>
-      `<option value="${d.id}">${d.name} (${d.levelRange || ''})</option>`
-    ).join('');
+    .dungeon-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
 
-    render();
-  })();
-})();
-</script>
+    .dungeon-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .dungeon-tabs button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .dungeon-tabs button.active {
+      font-weight: 700;
+      color: var(--gold);
+      border-color: var(--gold);
+      border-bottom-width: 2px;
+    }
+
+    .dungeon-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .dungeon-controls select,
+    .dungeon-controls button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-size: 0.92rem;
+    }
+
+    .dungeon-controls button {
+      cursor: pointer;
+    }
+
+    .checklist-list,
+    .guide-list {
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .checklist-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist-list li,
+    .guide-list li {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .checklist-list label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+
+    .checklist-list small {
+      display: block;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .guide-list p {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    .status-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <section id="dungeon-app" data-source="./dungeons.json">
+    <div class="dungeon-header">
+      <h1>Dungeon Companion</h1>
+      <span class="dungeon-meta" id="dungeon-meta">Loading…</span>
+    </div>
+
+    <nav class="dungeon-tabs" role="tablist">
+      <button type="button" data-view="checklist" class="active">Pre-Dungeon Checklist</button>
+      <button type="button" data-view="guide">Dungeon Guide</button>
+    </nav>
+
+    <div class="dungeon-controls">
+      <label for="dungeon-select">Dungeon:</label>
+      <select id="dungeon-select"></select>
+      <button type="button" id="reset-dungeon-checks">Reset Dungeon Checks</button>
+    </div>
+
+    <div id="dungeon-view"></div>
+  </section>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'wow_companion_v1_checks';
+      const app = document.getElementById('dungeon-app');
+      const select = document.getElementById('dungeon-select');
+      const metaEl = document.getElementById('dungeon-meta');
+      const viewEl = document.getElementById('dungeon-view');
+      const resetBtn = document.getElementById('reset-dungeon-checks');
+      const tabButtons = [...app.querySelectorAll('[data-view]')];
+
+      let dungeons = [];
+      let activeDungeonId = '';
+      let activeView = 'checklist';
+      let checks = {};
+
+      try {
+        checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        checks = {};
+      }
+
+      function saveChecks() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checks));
+      }
+
+      function currentDungeon() {
+        return dungeons.find(d => d.id === activeDungeonId) || dungeons[0];
+      }
+
+      function render() {
+        const d = currentDungeon();
+        if (!d) {
+          viewEl.innerHTML = '<p class="status-note">No dungeons found in dungeons.json.</p>';
+          return;
+        }
+
+        metaEl.textContent = [d.faction, d.levelRange ? `Levels ${d.levelRange}` : ''].filter(Boolean).join(' • ');
+        tabButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.view === activeView));
+
+        if (activeView === 'checklist') {
+          const items = d.checklist || [];
+          const doneCount = items.filter(item => Boolean(checks[`${d.id}:${item.id}`])).length;
+
+          viewEl.innerHTML = `
+            <h3>${d.name} — Pre-Dungeon Checklist (${doneCount}/${items.length})</h3>
+            <p class="status-note">Quests, gear targets, supplies, and bot prep before pulling.</p>
+            <ul class="checklist-list">
+              ${items.map(item => {
+                const key = `${d.id}:${item.id}`;
+                const checked = Boolean(checks[key]);
+                return `
+                  <li>
+                    <label>
+                      <input type="checkbox" data-key="${key}" ${checked ? 'checked' : ''}>
+                      <div>
+                        <strong>[${item.category || item.type || 'Prep'}]</strong> ${item.label}
+                        ${item.detail ? `<small>${item.detail}</small>` : ''}
+                      </div>
+                    </label>
+                  </li>
+                `;
+              }).join('')}
+            </ul>
+          `;
+        } else {
+          const steps = [...(d.guide || [])].sort((a, b) => (a.order || 0) - (b.order || 0));
+          const sourceNote = d.source === 'standard'
+            ? 'Standard 1.12.1 routing (not from uploaded PDFs).'
+            : 'Dungeon walkthrough steps.';
+
+          viewEl.innerHTML = `
+            <h3>${d.name} — Dungeon Guide</h3>
+            <p class="status-note">${sourceNote}</p>
+            <ol class="guide-list">
+              ${steps.map(step => `
+                <li>
+                  <strong>${step.name}</strong>
+                  <p>${step.summary}</p>
+                </li>
+              `).join('')}
+            </ol>
+          `;
+        }
+      }
+
+      viewEl.addEventListener('change', (e) => {
+        const input = e.target.closest('input[type="checkbox"][data-key]');
+        if (!input) return;
+        checks[input.dataset.key] = input.checked;
+        saveChecks();
+        render();
+      });
+
+      select.addEventListener('change', () => {
+        activeDungeonId = select.value;
+        render();
+      });
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeView = btn.dataset.view;
+          render();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        const d = currentDungeon();
+        if (!d) return;
+        Object.keys(checks).forEach(k => {
+          if (k.startsWith(`${d.id}:`)) delete checks[k];
+        });
+        saveChecks();
+        render();
+      });
+
+      (async () => {
+        try {
+          const res = await fetch(app.dataset.source || './dungeons.json', { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          dungeons = Array.isArray(data) ? data : (data.dungeons || []);
+          activeDungeonId = dungeons[0]?.id || '';
+
+          select.innerHTML = dungeons.map(d =>
+            `<option value="${d.id}">${d.name}${d.levelRange ? ` (${d.levelRange})` : ''}</option>`
+          ).join('');
+
+          render();
+        } catch (err) {
+          metaEl.textContent = 'Load error';
+          viewEl.innerHTML = `<p class="status-note">Could not load dungeons.json (${err.message}). Serve this folder over HTTP rather than file://.</p>`;
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
