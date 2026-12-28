@@ -1,0 +1,39 @@
+{
+  "dungeons": [
+    {
+      "id": "rfc",
+      "name": "Ragefire Chasm (13-18)",
+      "categories": [
+        "1. Silverpine Forest",
+        "2. Undercity"
+      ],
+      "items": [
+        {
+          "id": "1",
+          "type": "need",
+          "category": "1. Silverpine Forest",
+          "label": "Turn in The Dead Fields & Prove Your Worth",
+          "sublines": [
+            "NPCs: High Executor Hadrec & Dalar Dawnweaver (The Sepulcher)",
+            "Check off once both turn-ins award XP"
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "role": "Warrior (Tank)",
+          "hp": "420-500",
+          "mana": "-",
+          "notes": "650-850 Armor | 32-42 Str/Sta | 12+ Wep DPS"
+        }
+      ]
+    },
+    {
+      "id": "wc",
+      "name": "Wailing Caverns (15-25)",
+      "categories": ["1. The Barrens"],
+      "items": [],
+      "stats": []
+    }
+  ]
+}
