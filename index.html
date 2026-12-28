@@ -1,749 +1,137 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WoW SPP 1.12.1 Command Center</title>
-  <style>
-    :root {
-      --bg: #0f1218;
-      --panel: #171c26;
-      --panel-alt: #1f2633;
-      --border: #2c3548;
-      --text: #e6e9f0;
-      --muted: #9aa4b8;
-      --gold: #f0b90b;
-      --gold-dim: #b88b00;
-      --need: #e05d5d;
-      --opt: #4da6ff;
-      --ok: #3cc47c;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-    }
-    header {
-      background: linear-gradient(180deg, #1b2230 0%, #131822 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
-    }
-    .header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      color: var(--gold);
-      letter-spacing: 0.3px;
-    }
-    .subtitle {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .dungeon-picker {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    select, input, textarea, button {
-      font-family: inherit;
-      font-size: 0.9rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--panel-alt);
-      color: var(--text);
-      padding: 8px 10px;
-    }
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-    button {
-      cursor: pointer;
-      background: var(--panel-alt);
-      transition: background 0.15s, border-color 0.15s;
-    }
-    button:hover {
-      border-color: var(--gold);
-      background: #283142;
-    }
-    button.primary {
-      background: var(--gold);
-      color: #111;
-      border-color: var(--gold);
-      font-weight: 600;
-    }
-    button.primary:hover {
-      background: #ffca28;
-    }
-    button.danger {
-      color: var(--need);
-      border-color: #5c2a2a;
-    }
-    button.danger:hover {
-      background: #3a1f1f;
-    }
-    nav {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 14px 20px 0;
-    }
-    .tab-btn {
-      padding: 9px 16px;
-      border-radius: 8px 8px 0 0;
-      border-bottom: none;
-      background: var(--panel);
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .tab-btn.active {
-      background: var(--panel-alt);
-      color: var(--gold);
-      border-color: var(--gold-dim);
-    }
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 20px 40px;
-    }
-    .tab-panel {
-      display: none;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 0 8px 8px 8px;
-      padding: 18px;
-    }
-    .tab-panel.active { display: block; }
-    .notice {
-      background: #2b2312;
-      border: 1px solid var(--gold-dim);
-      color: #f6dc8d;
-      padding: 10px 14px;
-      border-radius: 6px;
-      margin-bottom: 14px;
-      font-size: 0.88rem;
-    }
-    .progress-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .progress-card {
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-    }
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .progress-label strong { color: var(--text); }
-    .bar {
-      height: 8px;
-      background: #11151d;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .bar > div {
-      height: 100%;
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-    .bar.overall > div { background: var(--gold); }
-    .bar.need > div { background: var(--need); }
-    .bar.opt > div { background: var(--opt); }
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .pill {
-      padding: 5px 11px;
-      border-radius: 99px;
-      font-size: 0.82rem;
-      background: var(--panel-alt);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .pill.active {
-      background: var(--gold);
-      color: #111;
-      border-color: var(--gold);
-      font-weight: 600;
-    }
-    .category-title {
-      margin: 18px 0 8px;
-      font-size: 0.98rem;
-      color: var(--gold);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 4px;
-    }
-    .task-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-    }
-    .task-item.done {
-      opacity: 0.58;
-    }
-    .task-item.done .task-title {
-      text-decoration: line-through;
-    }
-    .task-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--gold);
-      cursor: pointer;
-    }
-    .task-body { flex: 1; }
-    .task-title { font-weight: 600; font-size: 0.95rem; }
-    .badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-right: 6px;
-      vertical-align: middle;
-      text-transform: uppercase;
-    }
-    .badge.need { background: rgba(224,93,93,0.18); color: #ff8e8e; border: 1px solid rgba(224,93,93,0.4); }
-    .badge.optional { background: rgba(77,166,255,0.18); color: #8bc6ff; border: 1px solid rgba(77,166,255,0.4); }
-    .sublines {
-      margin: 4px 0 0;
-      padding-left: 16px;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-    .form-box {
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      margin-top: 16px;
-      display: grid;
-      gap: 8px;
-    }
-    .form-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .form-row > * { flex: 1; min-width: 160px; }
-    .cmd-card {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-    }
-    code {
-      background: #0d1016;
-      color: #ffd666;
-      padding: 3px 7px;
-      border-radius: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88rem;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 0.9rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    th {
-      color: var(--gold);
-      background: var(--panel-alt);
-    }
-    .crash-card {
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--need);
-      border-radius: 6px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .crash-meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .flex-between {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .small { font-size: 0.82rem; color: var(--muted); }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="header-inner">
-      <div>
-        <h1>WoW SPP 1.12.1 Command Center</h1>
-        <div class="subtitle">5-Man MaNGOSBot Party &bull; Warrior / Rogue / Hunter / Priest / Mage</div>
-      </div>
-      <div class="dungeon-picker">
-        <label for="dungeonSelect" class="small">Dungeon:</label>
-        <select id="dungeonSelect"></select>
-      </div>
-    </div>
-  </header>
-
-  <nav>
-    <button class="tab-btn active" data-tab="checklist">Checklist</button>
-    <button class="tab-btn" data-tab="commands">Bot Commands</button>
-    <button class="tab-btn" data-tab="crashes">Crash Reports</button>
-    <button class="tab-btn" data-tab="stats">Stats &amp; Gear</button>
+<section id="dungeon-app" data-source="./dungeons.json">
+  <nav class="dungeon-tabs" role="tablist">
+    <button type="button" data-view="checklist" class="active">Pre-Dungeon Checklist</button>
+    <button type="button" data-view="guide">Dungeon Guide</button>
   </nav>
 
-  <main>
-    <div id="loadError" class="notice" style="display:none;"></div>
+  <div class="dungeon-controls">
+    <label for="dungeon-select">Dungeon:</label>
+    <select id="dungeon-select"></select>
+    <button type="button" id="reset-dungeon-checks">Reset Dungeon Checks</button>
+  </div>
 
-    <!-- CHECKLIST TAB -->
-    <section id="tab-checklist" class="tab-panel active">
-      <div class="progress-grid">
-        <div class="progress-card">
-          <div class="progress-label"><span>Needs</span><strong id="progNeedText">0 / 0 (0%)</strong></div>
-          <div class="bar need"><div id="progNeedBar"></div></div>
-        </div>
-        <div class="progress-card">
-          <div class="progress-label"><span>Optional</span><strong id="progOptText">0 / 0 (0%)</strong></div>
-          <div class="bar opt"><div id="progOptBar"></div></div>
-        </div>
-        <div class="progress-card">
-          <div class="progress-label"><span>Overall</span><strong id="progAllText">0 / 0 (0%)</strong></div>
-          <div class="bar overall"><div id="progAllBar"></div></div>
-        </div>
-      </div>
+  <div id="dungeon-view"></div>
+</section>
 
-      <div class="flex-between">
-        <div id="categoryPills" class="pills"></div>
-        <button id="resetDungeonBtn" class="danger">Reset This Dungeon</button>
-      </div>
+<script>
+(() => {
+  const STORAGE_KEY = 'wow_companion_v1_checks';
+  const app = document.getElementById('dungeon-app');
+  const select = document.getElementById('dungeon-select');
+  const viewEl = document.getElementById('dungeon-view');
+  const resetBtn = document.getElementById('reset-dungeon-checks');
+  const tabButtons = [...app.querySelectorAll('[data-view]')];
 
-      <div id="checklistContainer"></div>
+  let dungeons = [];
+  let activeDungeonId = '';
+  let activeView = 'checklist';
+  let checks = {};
 
-      <form id="addTaskForm" class="form-box">
-        <strong>Add Custom Task to Current Dungeon</strong>
-        <div class="form-row">
-          <input id="newTaskLabel" type="text" placeholder="Task title (e.g., Buy extra water)" required />
-          <select id="newTaskType">
-            <option value="need">NEED</option>
-            <option value="optional">OPTIONAL</option>
-          </select>
-          <select id="newTaskCategory"></select>
-        </div>
-        <input id="newTaskSub" type="text" placeholder="Optional note / subline" />
-        <button type="submit" class="primary">Add Task</button>
-      </form>
-    </section>
+  try {
+    checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  } catch {
+    checks = {};
+  }
 
-    <!-- BOT COMMANDS TAB -->
-    <section id="tab-commands" class="tab-panel">
-      <div class="flex-between" style="margin-bottom:12px;">
-        <input id="cmdSearch" type="text" placeholder="Search commands or descriptions..." style="flex:1; max-width:420px;" />
-        <span class="small">Click Copy to grab a command for WoW chat.</span>
-      </div>
-      <div id="commandsContainer"></div>
+  function saveChecks() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checks));
+  }
 
-      <form id="addCmdForm" class="form-box">
-        <strong>Save New Bot Command</strong>
-        <div class="form-row">
-          <input id="newCmdText" type="text" placeholder="Command (e.g., /p co +dps assist)" required />
-          <input id="newCmdDesc" type="text" placeholder="What it does" required />
-        </div>
-        <button type="submit" class="primary">Save Command</button>
-      </form>
-    </section>
+  function currentDungeon() {
+    return dungeons.find(d => d.id === activeDungeonId) || dungeons[0];
+  }
 
-    <!-- CRASH REPORTS TAB -->
-    <section id="tab-crashes" class="tab-panel">
-      <div class="notice">
-        <strong>Quick Reminders:</strong> Keep <code>Server_Start.bat</code> &amp; <code>Server_Update.bat</code> inside <code>C:\Games\WoW SPP\SPP_Classics_V2</code> (use Desktop shortcuts, don't move the executables). For Error 132, keep the 4 GB patch applied, clear <code>WDB</code>, and set Script Memory to <code>0</code>.
-      </div>
-      <div id="crashesContainer"></div>
+  function render() {
+    const d = currentDungeon();
+    if (!d) return;
 
-      <form id="addCrashForm" class="form-box">
-        <strong>Log New Crash Report</strong>
-        <div class="form-row">
-          <input id="newCrashDate" type="text" placeholder="Date (e.g., 2026-12-27)" required />
-          <input id="newCrashCode" type="text" placeholder="Exception / Signature (e.g., _purecall)" required />
-        </div>
-        <textarea id="newCrashDetails" rows="3" placeholder="Zone, bot count, stack trace notes, or fix attempted..." required></textarea>
-        <button type="submit" class="primary">Save Crash Log</button>
-      </form>
-    </section>
+    tabButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.view === activeView));
 
-    <!-- STATS & GEAR TAB -->
-    <section id="tab-stats" class="tab-panel">
-      <h3 style="margin-top:0; color:var(--gold);" id="statsHeading">Target Stat Benchmarks</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Role / Class</th>
-            <th>Target HP</th>
-            <th>Target Mana</th>
-            <th>Key Stat &amp; DPS Benchmarks</th>
-          </tr>
-        </thead>
-        <tbody id="statsBody"></tbody>
-      </table>
+    if (activeView === 'checklist') {
+      const items = d.checklist || [];
+      const doneCount = items.filter(item => Boolean(checks[`${d.id}:${item.id}`])).length;
 
-      <h3 style="color:var(--gold); margin-top:22px;">Vanilla 1.12.1 Stat Conversion Math</h3>
-      <ul class="sublines" style="font-size:0.9rem; color:var(--text);">
-        <li><strong>Stamina:</strong> +10 HP per 1 Sta (all classes)</li>
-        <li><strong>Intellect:</strong> +15 Mana per 1 Int</li>
-        <li><strong>Strength:</strong> Warrior +2 Melee AP (+1 Block Value / 20 Str) | Rogue &amp; Hunter +1 Melee AP</li>
-        <li><strong>Agility:</strong> Rogue &amp; Hunter +1 Melee AP &amp; +2 Ranged AP | All +2 Armor per 1 Agi</li>
-        <li><strong>Attack Power:</strong> 14 AP = +1.0 Weapon DPS</li>
-        <li><strong>Spirit (OOC HP Regen / 2s):</strong> Warrior <code>Spi &times; 0.80 + 6</code> | Rogue <code>0.50 + 2</code> | Hunter <code>0.25 + 6</code> | Priest/Mage <code>0.10 + 6</code></li>
-        <li><strong>Wands:</strong> Only listed Wand DPS matters (not affected by primary stats).</li>
-      </ul>
+      viewEl.innerHTML = `
+        <h3>${d.name} — Pre-Dungeon Checklist (${doneCount}/${items.length})</h3>
+        <p>Quests, gear targets, supplies, and bot prep before pulling.</p>
+        <ul class="checklist-list">
+          ${items.map(item => {
+            const key = `${d.id}:${item.id}`;
+            const checked = Boolean(checks[key]);
+            return `
+              <li>
+                <label>
+                  <input type="checkbox" data-key="${key}" ${checked ? 'checked' : ''}>
+                  <strong>[${item.category || item.type || 'Prep'}]</strong> ${item.label}
+                  ${item.detail ? `<small>— ${item.detail}</small>` : ''}
+                </label>
+              </li>
+            `;
+          }).join('')}
+        </ul>
+      `;
+    } else {
+      const steps = [...(d.guide || [])].sort((a, b) => (a.order || 0) - (b.order || 0));
+      const sourceNote = d.source === 'standard'
+        ? 'Standard 1.12.1 routing (not from uploaded PDFs).'
+        : 'Dungeon walkthrough steps.';
 
-      <h3 style="color:var(--gold); margin-top:22px;">Common GM <code>.additem</code> Shortcuts</h3>
-      <div class="pills">
-        <code>11287 Lesser Magic Wand</code>
-        <code>11288 Greater Magic Wand</code>
-        <code>4314 Double-stitched Woolen Shoulders</code>
-        <code>4240 Woolen Bag (8-slot)</code>
-        <code>2581 Heavy Linen Bandage</code>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const LS_CHECKS = 'spp_checks_v1';
-    const LS_CUSTOM_TASKS = 'spp_custom_tasks_v1';
-    const LS_COMMANDS = 'spp_commands_v1';
-    const LS_CRASHES = 'spp_crashes_v1';
-
-    const DEFAULT_COMMANDS = [
-      { cmd: '/p accept *', desc: 'All nearby bots accept all available quests from your targeted NPC' },
-      { cmd: '/p trainer learn', desc: 'All bots learn available spells/ranks at targeted class trainer' },
-      { cmd: '/p repair', desc: 'All bots repair gear at targeted blacksmith/repair vendor' },
-      { cmd: '/p s', desc: 'All bots sell gray vendor trash at targeted vendor' },
-      { cmd: '/p home', desc: 'All bots set Hearthstone at targeted Innkeeper' },
-      { cmd: '/w <Priest> co +heal,-dps', desc: 'Keep Priest focused on healing instead of DPS' },
-      { cmd: '/p co +dps assist', desc: 'Set party DPS bots to assist your target' },
-      { cmd: '/p @ranged range 12', desc: 'Keep Hunter/Mage/Priest at 12yd range (avoids Hunter dead zone)' },
-      { cmd: '/p formation arrow', desc: 'Set party follow formation to arrow' },
-      { cmd: '/p @ranged stay', desc: 'Hold ranged bots in place for LOS pulls' },
-      { cmd: '/p d attack my target', desc: 'Send DPS bots onto your current target' },
-      { cmd: '/w <Bot> talk', desc: 'Open gossip/interaction menu with targeted NPC' },
-      { cmd: '/w <Bot> talk <#>', desc: 'Select numbered gossip option from NPC menu' },
-      { cmd: '/p d add all loot', desc: 'Set party loot behavior to grab all loot' }
-    ];
-
-    const DEFAULT_CRASHES = [
-      {
-        date: '2026-12-26 12:19',
-        code: '80000003 BREAKPOINT — libmysql.dll / Map::UpdateVisibility',
-        details: 'SPP Classics V2 (rev 1ab37e1cefc484f373cc68f3f99f5f3a2276d3f6). Win11 Home, Ryzen 7 5700X, 32GB RAM. Hit with 75 randombots while doing professions in Brill; bots did not follow on flight path and could not be summoned.'
-      },
-      {
-        date: '2026-12-12',
-        code: '_purecall — Map::UpdateVisibility',
-        details: 'Path: C:\\Games\\WoW SPP\\SPP_Classics_V2. Crashed during visibility update tick. Keep bot count modest and avoid moving launcher .bat files out of the root folder.'
-      }
-    ];
-
-    let data = { dungeons: [] };
-    let currentDungeonId = null;
-    let activeCategory = 'ALL';
-
-    const readJSON = (k, fallback) => {
-      try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; }
-    };
-    const writeJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-
-    let checks = readJSON(LS_CHECKS, {});
-    let customTasks = readJSON(LS_CUSTOM_TASKS, {});
-    let commands = readJSON(LS_COMMANDS, DEFAULT_COMMANDS);
-    let crashes = readJSON(LS_CRASHES, DEFAULT_CRASHES);
-
-    async function init() {
-      // Tabs
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-        });
-      });
-
-      // Load dungeons.json
-      try {
-        const res = await fetch('dungeons.json?v=1');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        data = await res.json();
-      } catch (err) {
-        const box = document.getElementById('loadError');
-        box.style.display = 'block';
-        box.innerHTML = 'Could not load <code>dungeons.json</code> (' + err.message + '). Make sure <code>index.html</code> and <code>dungeons.json</code> are in the same folder on GitHub Pages (browsers block <code>fetch()</code> on local <code>file://</code> URLs).';
-      }
-
-      const sel = document.getElementById('dungeonSelect');
-      sel.innerHTML = '';
-      (data.dungeons || []).forEach(d => {
-        const opt = document.createElement('option');
-        opt.value = d.id;
-        opt.textContent = d.name;
-        sel.appendChild(opt);
-      });
-
-      currentDungeonId = data.dungeons?.[0]?.id || null;
-      sel.addEventListener('change', () => {
-        currentDungeonId = sel.value;
-        activeCategory = 'ALL';
-        renderDungeon();
-      });
-
-      document.getElementById('resetDungeonBtn').addEventListener('click', () => {
-        if (!currentDungeonId) return;
-        if (!confirm('Uncheck all items for this dungeon?')) return;
-        checks[currentDungeonId] = {};
-        writeJSON(LS_CHECKS, checks);
-        renderDungeon();
-      });
-
-      document.getElementById('addTaskForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if (!currentDungeonId) return;
-        const label = document.getElementById('newTaskLabel').value.trim();
-        const type = document.getElementById('newTaskType').value;
-        const category = document.getElementById('newTaskCategory').value;
-        const sub = document.getElementById('newTaskSub').value.trim();
-        if (!label) return;
-        customTasks[currentDungeonId] = customTasks[currentDungeonId] || [];
-        customTasks[currentDungeonId].push({
-          id: 'custom-' + Date.now(),
-          type,
-          category,
-          label,
-          sublines: sub ? [sub] : []
-        });
-        writeJSON(LS_CUSTOM_TASKS, customTasks);
-        e.target.reset();
-        renderDungeon();
-      });
-
-      document.getElementById('cmdSearch').addEventListener('input', renderCommands);
-      document.getElementById('addCmdForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const cmd = document.getElementById('newCmdText').value.trim();
-        const desc = document.getElementById('newCmdDesc').value.trim();
-        if (!cmd) return;
-        commands.unshift({ cmd, desc });
-        writeJSON(LS_COMMANDS, commands);
-        e.target.reset();
-        renderCommands();
-      });
-
-      document.getElementById('addCrashForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const date = document.getElementById('newCrashDate').value.trim();
-        const code = document.getElementById('newCrashCode').value.trim();
-        const details = document.getElementById('newCrashDetails').value.trim();
-        if (!code) return;
-        crashes.unshift({ date, code, details });
-        writeJSON(LS_CRASHES, crashes);
-        e.target.reset();
-        renderCrashes();
-      });
-
-      renderDungeon();
-      renderCommands();
-      renderCrashes();
+      viewEl.innerHTML = `
+        <h3>${d.name} — Dungeon Guide</h3>
+        <p>${sourceNote}</p>
+        <ol class="guide-list">
+          ${steps.map(step => `
+            <li>
+              <strong>${step.name}</strong>
+              <p>${step.summary}</p>
+            </li>
+          `).join('')}
+        </ol>
+      `;
     }
+  }
 
-    function renderDungeon() {
-      const d = (data.dungeons || []).find(x => x.id === currentDungeonId);
-      const container = document.getElementById('checklistContainer');
-      const pills = document.getElementById('categoryPills');
-      const catSelect = document.getElementById('newTaskCategory');
-      const statsBody = document.getElementById('statsBody');
+  viewEl.addEventListener('change', (e) => {
+    const input = e.target.closest('input[type="checkbox"][data-key]');
+    if (!input) return;
+    checks[input.dataset.key] = input.checked;
+    saveChecks();
+    render();
+  });
 
-      if (!d) {
-        container.innerHTML = '<p class="small">No dungeon data loaded yet.</p>';
-        return;
-      }
+  select.addEventListener('change', () => {
+    activeDungeonId = select.value;
+    render();
+  });
 
-      const dChecks = checks[d.id] || {};
-      const allItems = [...(d.items || []), ...(customTasks[d.id] || [])];
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeView = btn.dataset.view;
+      render();
+    });
+  });
 
-      // Progress
-      const needItems = allItems.filter(i => i.type === 'need');
-      const optItems = allItems.filter(i => i.type !== 'need');
-      const doneNeed = needItems.filter(i => dChecks[i.id]).length;
-      const doneOpt = optItems.filter(i => dChecks[i.id]).length;
-      const doneAll = doneNeed + doneOpt;
+  resetBtn.addEventListener('click', () => {
+    const d = currentDungeon();
+    if (!d) return;
+    Object.keys(checks).forEach(k => {
+      if (k.startsWith(`${d.id}:`)) delete checks[k];
+    });
+    saveChecks();
+    render();
+  });
 
-      const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
-      document.getElementById('progNeedText').textContent = `${doneNeed} / ${needItems.length} (${pct(doneNeed, needItems.length)}%)`;
-      document.getElementById('progNeedBar').style.width = pct(doneNeed, needItems.length) + '%';
-      document.getElementById('progOptText').textContent = `${doneOpt} / ${optItems.length} (${pct(doneOpt, optItems.length)}%)`;
-      document.getElementById('progOptBar').style.width = pct(doneOpt, optItems.length) + '%';
-      document.getElementById('progAllText').textContent = `${doneAll} / ${allItems.length} (${pct(doneAll, allItems.length)}%)`;
-      document.getElementById('progAllBar').style.width = pct(doneAll, allItems.length) + '%';
+  (async () => {
+    const res = await fetch(app.dataset.source || './dungeons.json', { cache: 'no-store' });
+    const data = await res.json();
+    dungeons = Array.isArray(data) ? data : (data.dungeons || []);
+    activeDungeonId = dungeons[0]?.id || '';
 
-      // Category pills & dropdown
-      const cats = d.categories || [];
-      pills.innerHTML = '';
-      catSelect.innerHTML = '';
-      const allPill = document.createElement('button');
-      allPill.className = 'pill' + (activeCategory === 'ALL' ? ' active' : '');
-      allPill.textContent = 'All Zones';
-      allPill.onclick = () => { activeCategory = 'ALL'; renderDungeon(); };
-      pills.appendChild(allPill);
+    select.innerHTML = dungeons.map(d =>
+      `<option value="${d.id}">${d.name} (${d.levelRange || ''})</option>`
+    ).join('');
 
-      cats.forEach(c => {
-        const p = document.createElement('button');
-        p.className = 'pill' + (activeCategory === c ? ' active' : '');
-        p.textContent = c;
-        p.onclick = () => { activeCategory = c; renderDungeon(); };
-        pills.appendChild(p);
-
-        const opt = document.createElement('option');
-        opt.value = c;
-        opt.textContent = c;
-        catSelect.appendChild(opt);
-      });
-
-      // Checklist items
-      container.innerHTML = '';
-      const visibleCats = activeCategory === 'ALL' ? cats : [activeCategory];
-      visibleCats.forEach(cat => {
-        const catItems = allItems.filter(i => i.category === cat);
-        if (!catItems.length) return;
-        const h = document.createElement('div');
-        h.className = 'category-title';
-        h.textContent = cat;
-        container.appendChild(h);
-
-        catItems.forEach(item => {
-          const isDone = !!dChecks[item.id];
-          const row = document.createElement('div');
-          row.className = 'task-item' + (isDone ? ' done' : '');
-
-          const cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = isDone;
-          cb.onchange = () => {
-            checks[d.id] = checks[d.id] || {};
-            checks[d.id][item.id] = cb.checked;
-            writeJSON(LS_CHECKS, checks);
-            renderDungeon();
-          };
-
-          const body = document.createElement('div');
-          body.className = 'task-body';
-          const badgeClass = item.type === 'need' ? 'need' : 'optional';
-          const badgeLabel = item.type === 'need' ? 'NEED' : 'OPT';
-          body.innerHTML = `<div class="task-title"><span class="badge ${badgeClass}">${badgeLabel}</span>${escapeHtml(item.label)}</div>`;
-          if (item.sublines && item.sublines.length) {
-            const ul = document.createElement('ul');
-            ul.className = 'sublines';
-            item.sublines.forEach(s => {
-              const li = document.createElement('li');
-              li.textContent = s;
-              ul.appendChild(li);
-            });
-            body.appendChild(ul);
-          }
-
-          row.appendChild(cb);
-          row.appendChild(body);
-          container.appendChild(row);
-        });
-      });
-
-      // Stats tab
-      document.getElementById('statsHeading').textContent = `Target Stat Benchmarks — ${d.name}`;
-      statsBody.innerHTML = '';
-      (d.stats || []).forEach(s => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td><strong>${escapeHtml(s.role)}</strong></td><td>${escapeHtml(s.hp)}</td><td>${escapeHtml(s.mana)}</td><td>${escapeHtml(s.notes)}</td>`;
-        statsBody.appendChild(tr);
-      });
-    }
-
-    function renderCommands() {
-      const q = document.getElementById('cmdSearch').value.toLowerCase().trim();
-      const box = document.getElementById('commandsContainer');
-      box.innerHTML = '';
-      commands
-        .filter(c => !q || c.cmd.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q))
-        .forEach(c => {
-          const card = document.createElement('div');
-          card.className = 'cmd-card';
-          card.innerHTML = `<div><code>${escapeHtml(c.cmd)}</code><div class="small" style="margin-top:4px;">${escapeHtml(c.desc)}</div></div>`;
-          const btn = document.createElement('button');
-          btn.textContent = 'Copy';
-          btn.onclick = () => {
-            navigator.clipboard?.writeText(c.cmd);
-            btn.textContent = 'Copied!';
-            setTimeout(() => (btn.textContent = 'Copy'), 1200);
-          };
-          card.appendChild(btn);
-          box.appendChild(card);
-        });
-    }
-
-    function renderCrashes() {
-      const box = document.getElementById('crashesContainer');
-      box.innerHTML = '';
-      crashes.forEach(c => {
-        const card = document.createElement('div');
-        card.className = 'crash-card';
-        card.innerHTML = `<div class="crash-meta">${escapeHtml(c.date)}</div><strong>${escapeHtml(c.code)}</strong><div style="margin-top:4px; font-size:0.9rem;">${escapeHtml(c.details)}</div>`;
-        box.appendChild(card);
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    init();
-  </script>
-</body>
-</html>
+    render();
+  })();
+})();
+</script>
