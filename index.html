@@ -1,793 +1,749 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WoW SPP 1.12.1 Command Center</title>
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter & Cinzel Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Cinzel', 'serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            obsidian: {
-              950: '#0b0c10',
-              900: '#12141a',
-              850: '#181b23',
-              800: '#1f242e',
-              700: '#2b313e',
-            },
-            gold: {
-              300: '#f3d47c',
-              400: '#e5b84b',
-              500: '#d49d2a',
-              600: '#b37d1b',
-            }
-          }
-        }
-      }
-    }
-  </script>
   <style>
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #12141a; }
-    ::-webkit-scrollbar-thumb { background: #2b313e; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #b37d1b; }
+    :root {
+      --bg: #0f1218;
+      --panel: #171c26;
+      --panel-alt: #1f2633;
+      --border: #2c3548;
+      --text: #e6e9f0;
+      --muted: #9aa4b8;
+      --gold: #f0b90b;
+      --gold-dim: #b88b00;
+      --need: #e05d5d;
+      --opt: #4da6ff;
+      --ok: #3cc47c;
+    }
+    * { box-sizing: border-box; }
     body {
-      background-color: #0b0c10;
-      background-image: radial-gradient(circle at top center, rgba(212, 157, 42, 0.07) 0%, transparent 45%);
-      min-height: 100vh;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
     }
-    .gold-glow { box-shadow: 0 0 20px rgba(212, 157, 42, 0.12); }
-    .checkbox-custom:checked {
-      background-color: #d49d2a;
-      border-color: #e5b84b;
-      background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%230b0c10' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
-      background-size: 100% 100%;
-      background-position: center;
-      background-repeat: no-repeat;
+    header {
+      background: linear-gradient(180deg, #1b2230 0%, #131822 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
     }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--gold);
+      letter-spacing: 0.3px;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .dungeon-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    select, input, textarea, button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      color: var(--text);
+      padding: 8px 10px;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    button {
+      cursor: pointer;
+      background: var(--panel-alt);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover {
+      border-color: var(--gold);
+      background: #283142;
+    }
+    button.primary {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    button.primary:hover {
+      background: #ffca28;
+    }
+    button.danger {
+      color: var(--need);
+      border-color: #5c2a2a;
+    }
+    button.danger:hover {
+      background: #3a1f1f;
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 14px 20px 0;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 8px 8px 0 0;
+      border-bottom: none;
+      background: var(--panel);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--panel-alt);
+      color: var(--gold);
+      border-color: var(--gold-dim);
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+    .tab-panel {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 0 8px 8px 8px;
+      padding: 18px;
+    }
+    .tab-panel.active { display: block; }
+    .notice {
+      background: #2b2312;
+      border: 1px solid var(--gold-dim);
+      color: #f6dc8d;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .progress-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-label strong { color: var(--text); }
+    .bar {
+      height: 8px;
+      background: #11151d;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar > div {
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .bar.overall > div { background: var(--gold); }
+    .bar.need > div { background: var(--need); }
+    .bar.opt > div { background: var(--opt); }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      background: var(--panel-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .pill.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    .category-title {
+      margin: 18px 0 8px;
+      font-size: 0.98rem;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .task-item.done {
+      opacity: 0.58;
+    }
+    .task-item.done .task-title {
+      text-decoration: line-through;
+    }
+    .task-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .task-body { flex: 1; }
+    .task-title { font-weight: 600; font-size: 0.95rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+      text-transform: uppercase;
+    }
+    .badge.need { background: rgba(224,93,93,0.18); color: #ff8e8e; border: 1px solid rgba(224,93,93,0.4); }
+    .badge.optional { background: rgba(77,166,255,0.18); color: #8bc6ff; border: 1px solid rgba(77,166,255,0.4); }
+    .sublines {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .form-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .form-row > * { flex: 1; min-width: 160px; }
+    .cmd-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    code {
+      background: #0d1016;
+      color: #ffd666;
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--gold);
+      background: var(--panel-alt);
+    }
+    .crash-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--need);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .crash-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .small { font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
-<body class="text-slate-200 font-sans antialiased selection:bg-gold-500/30 selection:text-gold-300">
-
-  <!-- Toast Notification Container (No alert() used) -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Confirmation Modal (No confirm() used) -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-obsidian-850 border border-obsidian-700 rounded-xl max-w-md w-full p-6 shadow-2xl">
-      <h3 class="font-serif text-lg font-bold text-gold-400 mb-2" id="confirm-title">Confirm Action</h3>
-      <p class="text-sm text-slate-300 mb-6" id="confirm-message">Are you sure you want to continue?</p>
-      <div class="flex justify-end gap-3">
-        <button id="confirm-cancel" class="px-4 py-2 rounded-lg text-sm font-medium bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-obsidian-700 transition">Cancel</button>
-        <button id="confirm-ok" class="px-4 py-2 rounded-lg text-sm font-semibold bg-red-600 hover:bg-red-500 text-white transition">Confirm</button>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>WoW SPP 1.12.1 Command Center</h1>
+        <div class="subtitle">5-Man MaNGOSBot Party &bull; Warrior / Rogue / Hunter / Priest / Mage</div>
       </div>
-    </div>
-  </div>
-
-  <!-- Header & Tab Bar -->
-  <header class="sticky top-0 z-40 bg-obsidian-900/95 backdrop-blur-md border-b border-obsidian-700/80 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-md shrink-0">
-            <svg class="w-5 h-5 text-obsidian-950" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm0 3.18l6 3.33v4.49c0 3.98-2.66 7.72-6 8.83-3.34-1.11-6-4.85-6-8.83V8.51l6-3.33z"/>
-            </svg>
-          </div>
-          <div>
-            <h1 class="font-serif text-lg sm:text-xl font-bold text-gold-400 tracking-wide leading-tight">WoW SPP 1.12.1 Command Center</h1>
-            <p class="text-[11px] sm:text-xs text-slate-400">Personal 5-Man MaNGOSBot Dashboard • Pre-RFC &amp; Beyond</p>
-          </div>
-        </div>
-
-        <nav class="flex overflow-x-auto gap-1.5 pb-1 md:pb-0" aria-label="Tabs">
-          <button data-tab="checklist" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 border">
-            Pre-RFC Checklist
-          </button>
-          <button data-tab="commands" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 border">
-            Bot Commands
-          </button>
-          <button data-tab="crashes" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 border">
-            Crash Reports
-          </button>
-          <button data-tab="stats" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 border">
-            Stats &amp; Gear
-          </button>
-        </nav>
+      <div class="dungeon-picker">
+        <label for="dungeonSelect" class="small">Dungeon:</label>
+        <select id="dungeonSelect"></select>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <nav>
+    <button class="tab-btn active" data-tab="checklist">Checklist</button>
+    <button class="tab-btn" data-tab="commands">Bot Commands</button>
+    <button class="tab-btn" data-tab="crashes">Crash Reports</button>
+    <button class="tab-btn" data-tab="stats">Stats &amp; Gear</button>
+  </nav>
 
-    <!-- ==================== TAB 1: PRE-RFC CHECKLIST ==================== -->
-    <section id="tab-checklist" class="tab-panel space-y-5">
-      <!-- Live Progress Bars & Filters -->
-      <div class="bg-obsidian-850 border border-obsidian-700 rounded-xl p-4 sm:p-5 gold-glow">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-          <div class="bg-obsidian-900/90 border border-obsidian-700/70 rounded-lg p-3">
-            <div class="flex justify-between items-center text-xs sm:text-sm font-semibold mb-1.5">
-              <span class="text-amber-400">Needs</span>
-              <span class="text-slate-200 font-mono" id="stat-needs-text">0% (0 / 16)</span>
-            </div>
-            <div class="w-full h-2.5 bg-obsidian-800 rounded-full overflow-hidden">
-              <div id="stat-needs-bar" class="h-full bg-gradient-to-r from-amber-600 to-amber-400 transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-          <div class="bg-obsidian-900/90 border border-obsidian-700/70 rounded-lg p-3">
-            <div class="flex justify-between items-center text-xs sm:text-sm font-semibold mb-1.5">
-              <span class="text-sky-400">Optional</span>
-              <span class="text-slate-200 font-mono" id="stat-opt-text">0% (0 / 17)</span>
-            </div>
-            <div class="w-full h-2.5 bg-obsidian-800 rounded-full overflow-hidden">
-              <div id="stat-opt-bar" class="h-full bg-gradient-to-r from-sky-600 to-sky-400 transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-          <div class="bg-obsidian-900/90 border border-obsidian-700/70 rounded-lg p-3">
-            <div class="flex justify-between items-center text-xs sm:text-sm font-semibold mb-1.5">
-              <span class="text-gold-400">Overall</span>
-              <span class="text-slate-200 font-mono" id="stat-all-text">0% (0 / 33)</span>
-            </div>
-            <div class="w-full h-2.5 bg-obsidian-800 rounded-full overflow-hidden">
-              <div id="stat-all-bar" class="h-full bg-gradient-to-r from-gold-600 to-gold-300 transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
+  <main>
+    <div id="loadError" class="notice" style="display:none;"></div>
+
+    <!-- CHECKLIST TAB -->
+    <section id="tab-checklist" class="tab-panel active">
+      <div class="progress-grid">
+        <div class="progress-card">
+          <div class="progress-label"><span>Needs</span><strong id="progNeedText">0 / 0 (0%)</strong></div>
+          <div class="bar need"><div id="progNeedBar"></div></div>
         </div>
-
-        <!-- Category Filter Buttons & Actions -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap gap-1.5" id="category-filters"></div>
-          <div class="flex items-center gap-2">
-            <button id="toggle-add-task-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold-500 hover:bg-gold-400 text-obsidian-950 transition">
-              + Add Custom Item
-            </button>
-            <button id="reset-checklist-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-800 hover:bg-red-900/50 hover:text-red-300 text-slate-300 border border-obsidian-700 transition">
-              Reset
-            </button>
-          </div>
+        <div class="progress-card">
+          <div class="progress-label"><span>Optional</span><strong id="progOptText">0 / 0 (0%)</strong></div>
+          <div class="bar opt"><div id="progOptBar"></div></div>
+        </div>
+        <div class="progress-card">
+          <div class="progress-label"><span>Overall</span><strong id="progAllText">0 / 0 (0%)</strong></div>
+          <div class="bar overall"><div id="progAllBar"></div></div>
         </div>
       </div>
 
-      <!-- Add Custom Checklist Item Form -->
-      <div id="add-task-form-wrap" class="hidden bg-obsidian-850 border border-gold-500/40 rounded-xl p-5 shadow-lg">
-        <h3 class="font-serif text-base font-bold text-gold-400 mb-3">Add Custom Checklist Item</h3>
-        <form id="add-task-form" class="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Type</label>
-            <select id="new-task-type" class="w-full bg-obsidian-900 border border-obsidian-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-gold-400">
-              <option value="need">NEED</option>
-              <option value="optional">OPTIONAL</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Category</label>
-            <select id="new-task-cat" class="w-full bg-obsidian-900 border border-obsidian-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-gold-400">
-              <option value="1. Silverpine Forest">1. Silverpine Forest</option>
-              <option value="2. Undercity">2. Undercity</option>
-              <option value="3. Orgrimmar">3. Orgrimmar</option>
-              <option value="4. Thunder Bluff & Barrens">4. Thunder Bluff &amp; Barrens</option>
-              <option value="5. Any Zone (Crafts & Final Setup)">5. Any Zone (Crafts &amp; Final Setup)</option>
-            </select>
-          </div>
-          <div class="md:col-span-2">
-            <label class="block text-xs text-slate-400 mb-1">Label</label>
-            <input type="text" id="new-task-label" required placeholder="e.g., Grab Healing Potions for Warrior" class="w-full bg-obsidian-900 border border-obsidian-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-gold-400">
-          </div>
-          <div class="md:col-span-3">
-            <label class="block text-xs text-slate-400 mb-1">Notes / Sublines (optional)</label>
-            <input type="text" id="new-task-notes" placeholder="e.g., Check vendor in Valley of Strength" class="w-full bg-obsidian-900 border border-obsidian-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-gold-400">
-          </div>
-          <div class="flex items-end gap-2">
-            <button type="submit" class="w-full px-4 py-2 rounded-lg text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-obsidian-950 transition">Save Item</button>
-            <button type="button" id="cancel-add-task" class="px-3 py-2 rounded-lg text-sm bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-obsidian-700 transition">Cancel</button>
-          </div>
-        </form>
+      <div class="flex-between">
+        <div id="categoryPills" class="pills"></div>
+        <button id="resetDungeonBtn" class="danger">Reset This Dungeon</button>
       </div>
 
-      <!-- Checklist Items Container -->
-      <div id="checklist-container" class="space-y-3"></div>
+      <div id="checklistContainer"></div>
+
+      <form id="addTaskForm" class="form-box">
+        <strong>Add Custom Task to Current Dungeon</strong>
+        <div class="form-row">
+          <input id="newTaskLabel" type="text" placeholder="Task title (e.g., Buy extra water)" required />
+          <select id="newTaskType">
+            <option value="need">NEED</option>
+            <option value="optional">OPTIONAL</option>
+          </select>
+          <select id="newTaskCategory"></select>
+        </div>
+        <input id="newTaskSub" type="text" placeholder="Optional note / subline" />
+        <button type="submit" class="primary">Add Task</button>
+      </form>
     </section>
 
-    <!-- ==================== TAB 2: BOT COMMANDS ==================== -->
-    <section id="tab-commands" class="tab-panel hidden space-y-5">
-      <div class="bg-obsidian-850 border border-obsidian-700 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="relative flex-1 max-w-lg">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input type="text" id="cmd-search" placeholder="Search bot commands or notes..." class="w-full bg-obsidian-900 border border-obsidian-700 rounded-lg pl-9 pr-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-gold-400">
+    <!-- BOT COMMANDS TAB -->
+    <section id="tab-commands" class="tab-panel">
+      <div class="flex-between" style="margin-bottom:12px;">
+        <input id="cmdSearch" type="text" placeholder="Search commands or descriptions..." style="flex:1; max-width:420px;" />
+        <span class="small">Click Copy to grab a command for WoW chat.</span>
+      </div>
+      <div id="commandsContainer"></div>
+
+      <form id="addCmdForm" class="form-box">
+        <strong>Save New Bot Command</strong>
+        <div class="form-row">
+          <input id="newCmdText" type="text" placeholder="Command (e.g., /p co +dps assist)" required />
+          <input id="newCmdDesc" type="text" placeholder="What it does" required />
         </div>
-        <button id="toggle-add-cmd-btn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-obsidian-950 transition whitespace-nowrap">
-          + Add Custom Command
-        </button>
-      </div>
-
-      <!-- Add Command Form -->
-      <div id="add-cmd-form-wrap" class="hidden bg-obsidian-850 border border-gold-500/40 rounded-xl p-5">
-        <h3 class="font-serif text-base font-bold text-gold-400 mb-3">Add Custom Bot Command / Note</h3>
-        <form id="add-cmd-form" class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Command</label>
-            <input type="text" id="new-cmd-code" required placeholder="e.g., /p @ranged range 18" class="w-full bg-obsidian-900 border border-obsidian-700 rounded-lg px-3 py-2 text-sm font-mono text-gold-300 focus:outline-none focus:border-gold-400">
-          </div>
-          <div class="md:col-span-2">
-            <label class="block text-xs text-slate-400 mb-1">Description / Note</label>
-            <input type="text" id="new-cmd-desc" required placeholder="e.g., Mid-range spacing for open dungeon rooms" class="w-full bg-obsidian-900 border border-obsidian-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-gold-400">
-          </div>
-          <div class="md:col-span-3 flex justify-end gap-2">
-            <button type="button" id="cancel-add-cmd" class="px-4 py-2 rounded-lg text-sm bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-obsidian-700 transition">Cancel</button>
-            <button type="submit" class="px-5 py-2 rounded-lg text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-obsidian-950 transition">Save Command</button>
-          </div>
-        </form>
-      </div>
-
-      <div id="commands-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <button type="submit" class="primary">Save Command</button>
+      </form>
     </section>
 
-    <!-- ==================== TAB 3: CRASH REPORTS ==================== -->
-    <section id="tab-crashes" class="tab-panel hidden space-y-5">
-      <div class="bg-obsidian-850 border border-obsidian-700 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="font-serif text-lg font-bold text-gold-400">SPP Classics V2 Crash Reports</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Track Error 132s, server breakpoints, and fixes in one place.</p>
+    <!-- CRASH REPORTS TAB -->
+    <section id="tab-crashes" class="tab-panel">
+      <div class="notice">
+        <strong>Quick Reminders:</strong> Keep <code>Server_Start.bat</code> &amp; <code>Server_Update.bat</code> inside <code>C:\Games\WoW SPP\SPP_Classics_V2</code> (use Desktop shortcuts, don't move the executables). For Error 132, keep the 4 GB patch applied, clear <code>WDB</code>, and set Script Memory to <code>0</code>.
+      </div>
+      <div id="crashesContainer"></div>
+
+      <form id="addCrashForm" class="form-box">
+        <strong>Log New Crash Report</strong>
+        <div class="form-row">
+          <input id="newCrashDate" type="text" placeholder="Date (e.g., 2026-12-27)" required />
+          <input id="newCrashCode" type="text" placeholder="Exception / Signature (e.g., _purecall)" required />
         </div>
-        <button id="toggle-add-crash-btn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-obsidian-950 transition whitespace-nowrap">
-          + Log New Crash
-        </button>
-      </div>
-
-      <!-- Log Crash Form -->
-      <div id="add-crash-form-wrap" class="hidden bg-obsidian-850 border border-gold-500/40 rounded-xl p-5">
-        <h3 class="font-serif text-base font-bold text-gold-400 mb-3">Log New Crash Report</h3>
-        <form id="add-crash-form" class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Date / Time</label>
-            <input type="text" id="new-crash-date" required placeholder="e.g., 2026-12-27 17:30" class="w-full bg-obsidian-900 border border-obsidian-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-gold-400">
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Error</label>
-            <input type="text" id="new-crash-error" required placeholder="e.g., Error 132 / ACCESS_VIOLATION" class="w-full bg-obsidian-900 border border-obsidian-700 rounded-lg px-3 py-2 text-sm font-mono text-red-300 focus:outline-none focus:border-gold-400">
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Fix Status</label>
-            <select id="new-crash-status" class="w-full bg-obsidian-900 border border-obsidian-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-gold-400">
-              <option value="Open">Open</option>
-              <option value="Investigating">Investigating</option>
-              <option value="Resolved">Resolved</option>
-            </select>
-          </div>
-          <div class="md:col-span-3">
-            <label class="block text-xs text-slate-400 mb-1">Notes</label>
-            <textarea id="new-crash-notes" rows="2" required placeholder="Context, location, randombots count, or fix tried..." class="w-full bg-obsidian-900 border border-obsidian-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-gold-400"></textarea>
-          </div>
-          <div class="md:col-span-3 flex justify-end gap-2">
-            <button type="button" id="cancel-add-crash" class="px-4 py-2 rounded-lg text-sm bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-obsidian-700 transition">Cancel</button>
-            <button type="submit" class="px-5 py-2 rounded-lg text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-obsidian-950 transition">Save Crash Log</button>
-          </div>
-        </form>
-      </div>
-
-      <div id="crashes-container" class="space-y-4"></div>
+        <textarea id="newCrashDetails" rows="3" placeholder="Zone, bot count, stack trace notes, or fix attempted..." required></textarea>
+        <button type="submit" class="primary">Save Crash Log</button>
+      </form>
     </section>
 
-    <!-- ==================== TAB 4: STATS & GEAR ==================== -->
-    <section id="tab-stats" class="tab-panel hidden space-y-6">
-      <!-- Stat Benchmarks Table -->
-      <div class="bg-obsidian-850 border border-obsidian-700 rounded-xl overflow-hidden shadow-lg">
-        <div class="p-5 border-b border-obsidian-700">
-          <h2 class="font-serif text-lg font-bold text-gold-400">Level 12–13 Pre-RFC Stat Benchmarks</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Target numbers for your 5-man party before stepping into Ragefire Chasm.</p>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-obsidian-900/90 text-xs uppercase tracking-wider text-slate-400 border-b border-obsidian-700">
-                <th class="py-3.5 px-4 font-semibold">Class</th>
-                <th class="py-3.5 px-4 font-semibold">Target HP</th>
-                <th class="py-3.5 px-4 font-semibold">Target Mana</th>
-                <th class="py-3.5 px-4 font-semibold">Combat Benchmarks</th>
-                <th class="py-3.5 px-4 font-semibold">Primary Stat Ranges</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-obsidian-700/70">
-              <tr class="hover:bg-obsidian-800/50 transition">
-                <td class="py-3.5 px-4 font-semibold text-amber-300">Warrior (Tank)</td>
-                <td class="py-3.5 px-4 font-mono">420–500 HP</td>
-                <td class="py-3.5 px-4 text-slate-500">—</td>
-                <td class="py-3.5 px-4">650–850 Armor • 12+ Wep DPS</td>
-                <td class="py-3.5 px-4 font-mono text-xs text-slate-300">32–42 Str • 32–42 Sta • 18–25 Spi</td>
-              </tr>
-              <tr class="hover:bg-obsidian-800/50 transition">
-                <td class="py-3.5 px-4 font-semibold text-yellow-200">Rogue (DPS)</td>
-                <td class="py-3.5 px-4 font-mono">300–360 HP</td>
-                <td class="py-3.5 px-4 text-slate-500">—</td>
-                <td class="py-3.5 px-4">11–14 MH Weapon DPS</td>
-                <td class="py-3.5 px-4 font-mono text-xs text-slate-300">35–45 Agi • 22–28 Sta • 20–26 Str</td>
-              </tr>
-              <tr class="hover:bg-obsidian-800/50 transition">
-                <td class="py-3.5 px-4 font-semibold text-emerald-300">Hunter (BM)</td>
-                <td class="py-3.5 px-4 font-mono">320–380 HP</td>
-                <td class="py-3.5 px-4 font-mono text-sky-300">300–380</td>
-                <td class="py-3.5 px-4">10–13 Ranged DPS (+ The Rake)</td>
-                <td class="py-3.5 px-4 font-mono text-xs text-slate-300">32–42 Agi • 24–30 Sta • 20–26 Int/Spi</td>
-              </tr>
-              <tr class="hover:bg-obsidian-800/50 transition">
-                <td class="py-3.5 px-4 font-semibold text-slate-100">Priest (Healer)</td>
-                <td class="py-3.5 px-4 font-mono">260–320 HP</td>
-                <td class="py-3.5 px-4 font-mono text-sky-300">450–580</td>
-                <td class="py-3.5 px-4">11.3–17.5 Wand DPS</td>
-                <td class="py-3.5 px-4 font-mono text-xs text-slate-300">32–42 Spi • 28–36 Int • 18–24 Sta</td>
-              </tr>
-              <tr class="hover:bg-obsidian-800/50 transition">
-                <td class="py-3.5 px-4 font-semibold text-sky-300">Mage (Frost)</td>
-                <td class="py-3.5 px-4 font-mono">250–310 HP</td>
-                <td class="py-3.5 px-4 font-mono text-sky-300">480–620</td>
-                <td class="py-3.5 px-4">11.3–17.5 Wand DPS</td>
-                <td class="py-3.5 px-4 font-mono text-xs text-slate-300">32–42 Int • 26–34 Spi • 18–24 Sta</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+    <!-- STATS & GEAR TAB -->
+    <section id="tab-stats" class="tab-panel">
+      <h3 style="margin-top:0; color:var(--gold);" id="statsHeading">Target Stat Benchmarks</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Role / Class</th>
+            <th>Target HP</th>
+            <th>Target Mana</th>
+            <th>Key Stat &amp; DPS Benchmarks</th>
+          </tr>
+        </thead>
+        <tbody id="statsBody"></tbody>
+      </table>
 
-      <!-- Conversion Math -->
-      <div class="bg-obsidian-850 border border-obsidian-700 rounded-xl p-5 shadow-lg">
-        <h3 class="font-serif text-base font-bold text-gold-400 mb-3">Vanilla 1.12.1 Conversion Math</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
-          <div class="bg-obsidian-900 border border-obsidian-700/70 rounded-lg p-3.5">
-            <div class="text-xs font-bold text-gold-400 uppercase mb-1">Stamina &amp; Int</div>
-            <p class="text-slate-300 text-xs leading-relaxed"><strong>1 Sta</strong> = 10 HP<br><strong>1 Int</strong> = 15 Mana</p>
-          </div>
-          <div class="bg-obsidian-900 border border-obsidian-700/70 rounded-lg p-3.5">
-            <div class="text-xs font-bold text-gold-400 uppercase mb-1">Attack Power</div>
-            <p class="text-slate-300 text-xs leading-relaxed"><strong>14 AP</strong> = +1.0 Weapon DPS<br>Warrior: 1 Str = 2 AP</p>
-          </div>
-          <div class="bg-obsidian-900 border border-obsidian-700/70 rounded-lg p-3.5">
-            <div class="text-xs font-bold text-gold-400 uppercase mb-1">Spirit HP Regen (2s tick)</div>
-            <p class="text-slate-300 text-xs font-mono leading-relaxed">War: Spi*0.8+6<br>Rog: Spi*0.5+2</p>
-          </div>
-          <div class="bg-obsidian-900 border border-obsidian-700/70 rounded-lg p-3.5">
-            <div class="text-xs font-bold text-gold-400 uppercase mb-1">Spirit HP Regen (cont.)</div>
-            <p class="text-slate-300 text-xs font-mono leading-relaxed">Hun: Spi*0.25+6<br>Pri/Mag: Spi*0.1+6</p>
-          </div>
-        </div>
-      </div>
+      <h3 style="color:var(--gold); margin-top:22px;">Vanilla 1.12.1 Stat Conversion Math</h3>
+      <ul class="sublines" style="font-size:0.9rem; color:var(--text);">
+        <li><strong>Stamina:</strong> +10 HP per 1 Sta (all classes)</li>
+        <li><strong>Intellect:</strong> +15 Mana per 1 Int</li>
+        <li><strong>Strength:</strong> Warrior +2 Melee AP (+1 Block Value / 20 Str) | Rogue &amp; Hunter +1 Melee AP</li>
+        <li><strong>Agility:</strong> Rogue &amp; Hunter +1 Melee AP &amp; +2 Ranged AP | All +2 Armor per 1 Agi</li>
+        <li><strong>Attack Power:</strong> 14 AP = +1.0 Weapon DPS</li>
+        <li><strong>Spirit (OOC HP Regen / 2s):</strong> Warrior <code>Spi &times; 0.80 + 6</code> | Rogue <code>0.50 + 2</code> | Hunter <code>0.25 + 6</code> | Priest/Mage <code>0.10 + 6</code></li>
+        <li><strong>Wands:</strong> Only listed Wand DPS matters (not affected by primary stats).</li>
+      </ul>
 
-      <!-- GM .additem Shortcuts -->
-      <div class="bg-obsidian-850 border border-obsidian-700 rounded-xl p-5 shadow-lg">
-        <h3 class="font-serif text-base font-bold text-gold-400 mb-3">Quick .additem GM Shortcuts</h3>
-        <div id="gm-shortcuts-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <h3 style="color:var(--gold); margin-top:22px;">Common GM <code>.additem</code> Shortcuts</h3>
+      <div class="pills">
+        <code>11287 Lesser Magic Wand</code>
+        <code>11288 Greater Magic Wand</code>
+        <code>4314 Double-stitched Woolen Shoulders</code>
+        <code>4240 Woolen Bag (8-slot)</code>
+        <code>2581 Heavy Linen Bandage</code>
       </div>
     </section>
-
   </main>
 
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500 border-t border-obsidian-800 mt-8">
-    WoW SPP 1.12.1 Command Center • Saved automatically in your browser via <code class="font-mono text-slate-400">localStorage</code>.
-  </footer>
-
   <script>
-    const KEYS = {
-      checklist: 'wow_spp_cc_checklist_v2',
-      commands: 'wow_spp_cc_commands_v2',
-      crashes: 'wow_spp_cc_crashes_v2',
-      tab: 'wow_spp_cc_tab_v2'
-    };
-
-    const CATEGORIES = [
-      'All',
-      '1. Silverpine Forest',
-      '2. Undercity',
-      '3. Orgrimmar',
-      '4. Thunder Bluff & Barrens',
-      '5. Any Zone (Crafts & Final Setup)'
-    ];
-
-    const DEFAULT_CHECKLIST = [
-      { id: '1', type: 'need', checked: false, cat: '1. Silverpine Forest', label: 'Turn in The Dead Fields & Prove Your Worth', notes: 'NPCs: High Executor Hadrec & Dalar Dawnweaver (The Sepulcher); Targets: Undead south of Sepulcher + Dalaran Apprentices/Wizards near Ambermill.' },
-      { id: '2', type: 'need', checked: false, cat: '1. Silverpine Forest', label: 'Turn in The Engraved Ring -> A Recipe for Death', notes: 'NPC: Apothecary Renferrel (The Sepulcher).' },
-      { id: '3', type: 'optional', checked: false, cat: '1. Silverpine Forest', label: 'Bank 3-4 stacks Linen (60-80) & 6-9 stacks Wool (120-180)', notes: 'Linen: ~40 bandages + 20-40 tailoring; Wool: 18 shoulders + 45 (5 bags) or 180 (20 bags). 10-13 slots.' },
-      { id: '4', type: 'optional', checked: false, cat: '1. Silverpine Forest', label: 'Sell junk & keep stat greens/recipes', notes: '/p s at vendor in The Sepulcher.' },
-      { id: '5', type: 'need', checked: false, cat: '2. Undercity', label: 'Accept The Power to Destroy... (All 5)', notes: 'Varimathras (Royal Quarter), /p accept *.' },
-      { id: '6', type: 'need', checked: false, cat: '2. Undercity', label: 'Deposit cloth & clear party bag space at bank', notes: 'Trade Area bank; 6-8 free slots per bot.' },
-      { id: '7', type: 'optional', checked: true, cat: '2. Undercity', label: 'Complete Mage lvl 10 class quest for Staff', notes: 'Anastasia Hartwell (Magic Quarter).' },
-      { id: '8', type: 'need', checked: false, cat: '3. Orgrimmar', label: 'Accept Slaying the Beast (All 5)', notes: 'Neeru Fireblade (Cleft of Shadow), /p accept *.' },
-      { id: '9', type: 'need', checked: false, cat: '3. Orgrimmar', label: 'Accept Hidden Enemies chain (All 5)', notes: 'Thrall (Valley of Wisdom) -> Skull Rock -> RFC step.' },
-      { id: '10', type: 'optional', checked: false, cat: '3. Orgrimmar', label: 'Turn in Finding the Antidote', notes: "Kor'ghan (Cleft of Shadow)." },
-      { id: '11', type: 'optional', checked: false, cat: '3. Orgrimmar', label: 'Repair all gear & buy missing ammo/thread', notes: '/p repair in Valley of Strength.' },
-      { id: '12', type: 'need', checked: false, cat: '4. Thunder Bluff & Barrens', label: 'Accept Searching for the Lost Satchel (All 5)', notes: 'Rahauro (Elder Rise), /p accept *.' },
-      { id: '13', type: 'need', checked: false, cat: '4. Thunder Bluff & Barrens', label: "Accept Testing an Enemy's Strength (All 5)", notes: 'Rahauro (Elder Rise), /p accept *.' },
-      { id: '14', type: 'optional', checked: false, cat: '4. Thunder Bluff & Barrens', label: 'Turn in The Demon Seed', notes: "Ak'Zeloth (Far Watch Post)." },
-      { id: '15', type: 'optional', checked: false, cat: '4. Thunder Bluff & Barrens', label: 'Turn in Forged Steel', notes: "Veteran Uzzek -> Thun'grim Firegaze." },
-      { id: '16', type: 'optional', checked: false, cat: '4. Thunder Bluff & Barrens', label: 'Unlock Crossroads flight path & fill empty slots', notes: 'Devrak at The Crossroads.' },
-      { id: '17', type: 'need', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Reach Warrior 13-14 & Bots 12-13 + Train Spells', notes: '/p trainer learn at class trainers.' },
-      { id: '18', type: 'need', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Verify Notable Party Stats (Level 12-13 Check)', notes: 'War: 420-500 HP, 650-850 Armor; Rog: 300-360 HP; Hun: 320-380 HP; Pri: 260-320 HP, 450-580 Mana; Mag: 250-310 HP, 480-620 Mana.' },
-      { id: '19', type: 'need', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Stock 1 stack Mage Water/Food, 1000+ Arrows & Pet Food', notes: 'Feed The Rake to green Happy face.' },
-      { id: '20', type: 'need', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Apply bot strategies & combat range 12-15', notes: '/w <Priest> co +heal,-dps | /p co +dps assist | /p @ranged range 12.' },
-      { id: '21', type: 'need', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Toggle Hunter pet Growl OFF', notes: '' },
-      { id: '22', type: 'need', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Set party formation & LOS pull macros', notes: '/p formation arrow | /p @ranged stay | /p d attack my target.' },
-      { id: '23', type: 'optional', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Equip Greater Magic Wand on Priest & Mage (lvl 13)', notes: '.additem 11287 (Lesser), .additem 11288 (Greater).' },
-      { id: '24', type: 'optional', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Equip Double-stitched Woolen Shoulders', notes: 'Tailoring 110, .additem 4314.' },
-      { id: '25', type: 'optional', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Equip Warrior Rough Bronze Cuirass & Leggings', notes: 'BS 105.' },
-      { id: '26', type: 'optional', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Equip Rogue & Hunter Fine/Embossed Leather pieces', notes: '' },
-      { id: '27', type: 'optional', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Equip Hunter Rough Boomstick or Ornated Blunderbuss', notes: '' },
-      { id: '28', type: 'optional', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Equip 1-4 Woolen Bags (8-slot) on all 5 characters', notes: '.additem 4240.' },
-      { id: '29', type: 'optional', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Craft 20 Heavy Linen Bandages & Rough Sharpening Stones', notes: '.additem 2581 20.' },
-      { id: '30', type: 'optional', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Distribute Arcane Intellect & Fortitude buffs', notes: '' },
-      { id: '31', type: 'optional', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Set Hearthstone at Orgrimmar or Crossroads inn', notes: '/p home.' },
-      { id: '32', type: 'optional', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Save/test a quick NPC gossip command', notes: '/w <Bot> talk.' },
-      { id: '33', type: 'optional', checked: false, cat: '5. Any Zone (Crafts & Final Setup)', label: 'Pre-assign RFC quest reward priorities', notes: '' }
-    ];
+    const LS_CHECKS = 'spp_checks_v1';
+    const LS_CUSTOM_TASKS = 'spp_custom_tasks_v1';
+    const LS_COMMANDS = 'spp_commands_v1';
+    const LS_CRASHES = 'spp_crashes_v1';
 
     const DEFAULT_COMMANDS = [
-      { id: 'm1', code: '/p accept *', desc: 'All party bots accept available quests from targeted NPC.' },
-      { id: 'm2', code: '/p trainer learn', desc: 'Bots learn all available spells/ranks from targeted trainer.' },
-      { id: 'm3', code: '/p repair', desc: 'Bots repair gear at targeted blacksmith or vendor.' },
-      { id: 'm4', code: '/p s', desc: 'Bots sell junk/gray items to targeted vendor.' },
-      { id: 'm5', code: '/p home', desc: 'Sets bot hearthstone at targeted innkeeper.' },
-      { id: 'm6', code: '/w <Priest> co +heal,-dps', desc: 'Sets Priest bot strategy to prioritize healing over DPS.' },
-      { id: 'm7', code: '/p co +dps assist', desc: 'Sets DPS bots to assist the tank/leader target.' },
-      { id: 'm8', code: '/p @ranged range 12', desc: 'Sets ranged spacing to 12 yards (tight dungeon hallways).' },
-      { id: 'm9', code: '/p formation arrow', desc: 'Arranges party in an arrow formation behind leader.' },
-      { id: 'm10', code: '/p @ranged stay', desc: 'Holds ranged bots in position for LOS / corner pulls.' },
-      { id: 'm11', code: '/p d attack my target', desc: 'Orders DPS bots to focus-fire your current target.' },
-      { id: 'm12', code: '/w <Bot> talk', desc: 'Opens/lists NPC gossip options with targeted NPC.' },
-      { id: 'm13', code: '/p d add all loot', desc: 'Enables bot auto-looting.' },
-      { id: 'm14', code: '/p c', desc: 'Displays bot status / chat summary.' },
-      { id: 'm15', code: '/p stats', desc: 'Prints bot HP, armor, and stat breakdown.' }
+      { cmd: '/p accept *', desc: 'All nearby bots accept all available quests from your targeted NPC' },
+      { cmd: '/p trainer learn', desc: 'All bots learn available spells/ranks at targeted class trainer' },
+      { cmd: '/p repair', desc: 'All bots repair gear at targeted blacksmith/repair vendor' },
+      { cmd: '/p s', desc: 'All bots sell gray vendor trash at targeted vendor' },
+      { cmd: '/p home', desc: 'All bots set Hearthstone at targeted Innkeeper' },
+      { cmd: '/w <Priest> co +heal,-dps', desc: 'Keep Priest focused on healing instead of DPS' },
+      { cmd: '/p co +dps assist', desc: 'Set party DPS bots to assist your target' },
+      { cmd: '/p @ranged range 12', desc: 'Keep Hunter/Mage/Priest at 12yd range (avoids Hunter dead zone)' },
+      { cmd: '/p formation arrow', desc: 'Set party follow formation to arrow' },
+      { cmd: '/p @ranged stay', desc: 'Hold ranged bots in place for LOS pulls' },
+      { cmd: '/p d attack my target', desc: 'Send DPS bots onto your current target' },
+      { cmd: '/w <Bot> talk', desc: 'Open gossip/interaction menu with targeted NPC' },
+      { cmd: '/w <Bot> talk <#>', desc: 'Select numbered gossip option from NPC menu' },
+      { cmd: '/p d add all loot', desc: 'Set party loot behavior to grab all loot' }
     ];
 
     const DEFAULT_CRASHES = [
       {
-        id: 'cr1',
-        date: '2026-12-12',
-        error: '_purecall in Map::UpdateVisibility',
-        status: 'Open',
-        notes: 'Path: C:\\Games\\WoW SPP\\SPP_Classics_V2. Error 132 fixes: apply 4GB patch, clear WDB cache, set Script Memory to 0, keep executables in original folder with shortcuts.'
+        date: '2026-12-26 12:19',
+        code: '80000003 BREAKPOINT — libmysql.dll / Map::UpdateVisibility',
+        details: 'SPP Classics V2 (rev 1ab37e1cefc484f373cc68f3f99f5f3a2276d3f6). Win11 Home, Ryzen 7 5700X, 32GB RAM. Hit with 75 randombots while doing professions in Brill; bots did not follow on flight path and could not be summoned.'
       },
       {
-        id: 'cr2',
-        date: '2026-12-26 12:19',
-        error: '80000003 BREAKPOINT touching libmysql.dll and Map::UpdateVisibility',
-        status: 'Investigating',
-        notes: 'Triggered with randombots set to 75. System: Ryzen 7 5700X, 32GB RAM, Win 11 Home.'
+        date: '2026-12-12',
+        code: '_purecall — Map::UpdateVisibility',
+        details: 'Path: C:\\Games\\WoW SPP\\SPP_Classics_V2. Crashed during visibility update tick. Keep bot count modest and avoid moving launcher .bat files out of the root folder.'
       }
     ];
 
-    const GM_SHORTCUTS = [
-      { code: '.additem 11287', label: 'Lesser Magic Wand (lvl 5)' },
-      { code: '.additem 11288', label: 'Greater Magic Wand (lvl 13)' },
-      { code: '.additem 4314', label: 'Double-stitched Woolen Shoulders' },
-      { code: '.additem 4240', label: 'Woolen Bag (8-slot)' },
-      { code: '.additem 2581 20', label: 'Heavy Linen Bandage (x20)' }
-    ];
+    let data = { dungeons: [] };
+    let currentDungeonId = null;
+    let activeCategory = 'ALL';
 
-    let checklist = load(KEYS.checklist, DEFAULT_CHECKLIST);
-    let commands = load(KEYS.commands, DEFAULT_COMMANDS);
-    let crashes = load(KEYS.crashes, DEFAULT_CRASHES);
-    let activeCat = 'All';
-    let cmdQuery = '';
-
-    function load(k, fallback) {
-      try {
-        const raw = localStorage.getItem(k);
-        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
-      } catch {
-        return JSON.parse(JSON.stringify(fallback));
-      }
-    }
-    function save(k, v) {
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
-    }
-    function esc(s) {
-      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-    }
-    function toast(msg) {
-      const c = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = 'pointer-events-auto bg-obsidian-850 border border-gold-500/70 text-gold-300 px-4 py-2 rounded-lg text-xs font-medium shadow-xl transition-all';
-      el.textContent = msg;
-      c.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2000);
-    }
-    function copyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        toast(`Copied: ${text}`);
-      } catch {
-        toast('Copy failed');
-      }
-      document.body.removeChild(ta);
-    }
-
-    // Confirm Modal
-    let onConfirm = null;
-    function openConfirm(title, msg, fn) {
-      document.getElementById('confirm-title').textContent = title;
-      document.getElementById('confirm-message').textContent = msg;
-      onConfirm = fn;
-      document.getElementById('confirm-modal').classList.remove('hidden');
-      document.getElementById('confirm-modal').classList.add('flex');
-    }
-    document.getElementById('confirm-cancel').onclick = () => {
-      document.getElementById('confirm-modal').classList.add('hidden');
-      document.getElementById('confirm-modal').classList.remove('flex');
+    const readJSON = (k, fallback) => {
+      try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; }
     };
-    document.getElementById('confirm-ok').onclick = () => {
-      if (onConfirm) onConfirm();
-      document.getElementById('confirm-modal').classList.add('hidden');
-      document.getElementById('confirm-modal').classList.remove('flex');
-    };
+    const writeJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
-    // Tabs
-    function switchTab(id) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-${id}`)?.classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        const active = b.dataset.tab === id;
-        b.className = active
-          ? 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 border bg-gold-500/15 border-gold-400/60 text-gold-300'
-          : 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 border bg-obsidian-850/60 border-obsidian-700 text-slate-400 hover:text-slate-200 hover:bg-obsidian-800';
-      });
-      localStorage.setItem(KEYS.tab, id);
-    }
-    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    let checks = readJSON(LS_CHECKS, {});
+    let customTasks = readJSON(LS_CUSTOM_TASKS, {});
+    let commands = readJSON(LS_COMMANDS, DEFAULT_COMMANDS);
+    let crashes = readJSON(LS_CRASHES, DEFAULT_CRASHES);
 
-    // Render Checklist
-    function renderChecklist() {
-      const needs = checklist.filter(i => i.type === 'need');
-      const nDone = needs.filter(i => i.checked).length;
-      const nPct = needs.length ? Math.round(nDone / needs.length * 100) : 0;
-
-      const opt = checklist.filter(i => i.type === 'optional');
-      const oDone = opt.filter(i => i.checked).length;
-      const oPct = opt.length ? Math.round(oDone / opt.length * 100) : 0;
-
-      const allDone = nDone + oDone;
-      const aPct = checklist.length ? Math.round(allDone / checklist.length * 100) : 0;
-
-      document.getElementById('stat-needs-text').textContent = `${nPct}% (${nDone} / ${needs.length})`;
-      document.getElementById('stat-needs-bar').style.width = `${nPct}%`;
-      document.getElementById('stat-opt-text').textContent = `${oPct}% (${oDone} / ${opt.length})`;
-      document.getElementById('stat-opt-bar').style.width = `${oPct}%`;
-      document.getElementById('stat-all-text').textContent = `${aPct}% (${allDone} / ${checklist.length})`;
-      document.getElementById('stat-all-bar').style.width = `${aPct}%`;
-
-      // Filter buttons
-      const fWrap = document.getElementById('category-filters');
-      fWrap.innerHTML = '';
-      CATEGORIES.forEach(cat => {
-        const b = document.createElement('button');
-        const active = cat === activeCat;
-        b.className = active
-          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border bg-gold-500/20 border-gold-400/60 text-gold-300 transition'
-          : 'px-3 py-1.5 rounded-lg text-xs font-semibold border bg-obsidian-900 border-obsidian-700 text-slate-400 hover:text-slate-200 transition';
-        b.textContent = cat;
-        b.onclick = () => { activeCat = cat; renderChecklist(); };
-        fWrap.appendChild(b);
-      });
-
-      const container = document.getElementById('checklist-container');
-      container.innerHTML = '';
-      const filtered = activeCat === 'All' ? checklist : checklist.filter(i => i.cat === activeCat);
-
-      const listCard = document.createElement('div');
-      listCard.className = 'bg-obsidian-850 border border-obsidian-700 rounded-xl overflow-hidden divide-y divide-obsidian-700/60 shadow-lg';
-
-      filtered.forEach(item => {
-        const row = document.createElement('label');
-        row.className = `flex items-start gap-3.5 px-4 sm:px-5 py-3.5 cursor-pointer transition hover:bg-obsidian-800/40 ${item.checked ? 'bg-obsidian-900/40 opacity-75' : ''}`;
-        const badge = item.type === 'need'
-          ? '<span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 mr-2">NEED</span>'
-          : '<span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40 mr-2">OPTIONAL</span>';
-
-        row.innerHTML = `
-          <input type="checkbox" ${item.checked ? 'checked' : ''} class="checkbox-custom mt-0.5 w-4 h-4 sm:w-5 sm:h-5 rounded border-2 border-obsidian-700 bg-obsidian-900 appearance-none shrink-0 cursor-pointer transition">
-          <div class="flex-1 min-w-0">
-            <div class="text-sm font-medium ${item.checked ? 'line-through text-slate-400' : 'text-slate-100'}">${badge}${esc(item.label)}</div>
-            <div class="text-[11px] text-gold-400/80 mt-0.5">${esc(item.cat)}</div>
-            ${item.notes ? `<div class="text-xs text-slate-400 mt-1 leading-relaxed">${esc(item.notes)}</div>` : ''}
-          </div>
-          ${item.custom ? `<button type="button" class="del-btn text-slate-500 hover:text-red-400 text-xs p-1" title="Delete">✕</button>` : ''}
-        `;
-        row.querySelector('input').addEventListener('change', (e) => {
-          item.checked = e.target.checked;
-          save(KEYS.checklist, checklist);
-          renderChecklist();
+    async function init() {
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
         });
-        const del = row.querySelector('.del-btn');
-        if (del) {
-          del.addEventListener('click', (e) => {
-            e.preventDefault(); e.stopPropagation();
-            checklist = checklist.filter(x => x.id !== item.id);
-            save(KEYS.checklist, checklist);
-            renderChecklist();
-            toast('Item removed.');
-          });
-        }
-        listCard.appendChild(row);
       });
-      container.appendChild(listCard);
+
+      // Load dungeons.json
+      try {
+        const res = await fetch('dungeons.json?v=1');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        data = await res.json();
+      } catch (err) {
+        const box = document.getElementById('loadError');
+        box.style.display = 'block';
+        box.innerHTML = 'Could not load <code>dungeons.json</code> (' + err.message + '). Make sure <code>index.html</code> and <code>dungeons.json</code> are in the same folder on GitHub Pages (browsers block <code>fetch()</code> on local <code>file://</code> URLs).';
+      }
+
+      const sel = document.getElementById('dungeonSelect');
+      sel.innerHTML = '';
+      (data.dungeons || []).forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = d.name;
+        sel.appendChild(opt);
+      });
+
+      currentDungeonId = data.dungeons?.[0]?.id || null;
+      sel.addEventListener('change', () => {
+        currentDungeonId = sel.value;
+        activeCategory = 'ALL';
+        renderDungeon();
+      });
+
+      document.getElementById('resetDungeonBtn').addEventListener('click', () => {
+        if (!currentDungeonId) return;
+        if (!confirm('Uncheck all items for this dungeon?')) return;
+        checks[currentDungeonId] = {};
+        writeJSON(LS_CHECKS, checks);
+        renderDungeon();
+      });
+
+      document.getElementById('addTaskForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!currentDungeonId) return;
+        const label = document.getElementById('newTaskLabel').value.trim();
+        const type = document.getElementById('newTaskType').value;
+        const category = document.getElementById('newTaskCategory').value;
+        const sub = document.getElementById('newTaskSub').value.trim();
+        if (!label) return;
+        customTasks[currentDungeonId] = customTasks[currentDungeonId] || [];
+        customTasks[currentDungeonId].push({
+          id: 'custom-' + Date.now(),
+          type,
+          category,
+          label,
+          sublines: sub ? [sub] : []
+        });
+        writeJSON(LS_CUSTOM_TASKS, customTasks);
+        e.target.reset();
+        renderDungeon();
+      });
+
+      document.getElementById('cmdSearch').addEventListener('input', renderCommands);
+      document.getElementById('addCmdForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const cmd = document.getElementById('newCmdText').value.trim();
+        const desc = document.getElementById('newCmdDesc').value.trim();
+        if (!cmd) return;
+        commands.unshift({ cmd, desc });
+        writeJSON(LS_COMMANDS, commands);
+        e.target.reset();
+        renderCommands();
+      });
+
+      document.getElementById('addCrashForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const date = document.getElementById('newCrashDate').value.trim();
+        const code = document.getElementById('newCrashCode').value.trim();
+        const details = document.getElementById('newCrashDetails').value.trim();
+        if (!code) return;
+        crashes.unshift({ date, code, details });
+        writeJSON(LS_CRASHES, crashes);
+        e.target.reset();
+        renderCrashes();
+      });
+
+      renderDungeon();
+      renderCommands();
+      renderCrashes();
     }
 
-    document.getElementById('toggle-add-task-btn').onclick = () => document.getElementById('add-task-form-wrap').classList.toggle('hidden');
-    document.getElementById('cancel-add-task').onclick = () => document.getElementById('add-task-form-wrap').classList.add('hidden');
-    document.getElementById('add-task-form').onsubmit = (e) => {
-      e.preventDefault();
-      checklist.push({
-        id: 'c_' + Date.now(),
-        type: document.getElementById('new-task-type').value,
-        cat: document.getElementById('new-task-cat').value,
-        label: document.getElementById('new-task-label').value.trim(),
-        notes: document.getElementById('new-task-notes').value.trim(),
-        checked: false,
-        custom: true
-      });
-      save(KEYS.checklist, checklist);
-      e.target.reset();
-      document.getElementById('add-task-form-wrap').classList.add('hidden');
-      renderChecklist();
-      toast('Custom item added.');
-    };
-    document.getElementById('reset-checklist-btn').onclick = () => {
-      openConfirm('Reset Checklist?', 'Restore all 33 default Pre-RFC tasks (with Mage lvl 10 Staff checked)?', () => {
-        checklist = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
-        save(KEYS.checklist, checklist);
-        renderChecklist();
-        toast('Checklist reset.');
-      });
-    };
+    function renderDungeon() {
+      const d = (data.dungeons || []).find(x => x.id === currentDungeonId);
+      const container = document.getElementById('checklistContainer');
+      const pills = document.getElementById('categoryPills');
+      const catSelect = document.getElementById('newTaskCategory');
+      const statsBody = document.getElementById('statsBody');
 
-    // Render Bot Commands
+      if (!d) {
+        container.innerHTML = '<p class="small">No dungeon data loaded yet.</p>';
+        return;
+      }
+
+      const dChecks = checks[d.id] || {};
+      const allItems = [...(d.items || []), ...(customTasks[d.id] || [])];
+
+      // Progress
+      const needItems = allItems.filter(i => i.type === 'need');
+      const optItems = allItems.filter(i => i.type !== 'need');
+      const doneNeed = needItems.filter(i => dChecks[i.id]).length;
+      const doneOpt = optItems.filter(i => dChecks[i.id]).length;
+      const doneAll = doneNeed + doneOpt;
+
+      const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+      document.getElementById('progNeedText').textContent = `${doneNeed} / ${needItems.length} (${pct(doneNeed, needItems.length)}%)`;
+      document.getElementById('progNeedBar').style.width = pct(doneNeed, needItems.length) + '%';
+      document.getElementById('progOptText').textContent = `${doneOpt} / ${optItems.length} (${pct(doneOpt, optItems.length)}%)`;
+      document.getElementById('progOptBar').style.width = pct(doneOpt, optItems.length) + '%';
+      document.getElementById('progAllText').textContent = `${doneAll} / ${allItems.length} (${pct(doneAll, allItems.length)}%)`;
+      document.getElementById('progAllBar').style.width = pct(doneAll, allItems.length) + '%';
+
+      // Category pills & dropdown
+      const cats = d.categories || [];
+      pills.innerHTML = '';
+      catSelect.innerHTML = '';
+      const allPill = document.createElement('button');
+      allPill.className = 'pill' + (activeCategory === 'ALL' ? ' active' : '');
+      allPill.textContent = 'All Zones';
+      allPill.onclick = () => { activeCategory = 'ALL'; renderDungeon(); };
+      pills.appendChild(allPill);
+
+      cats.forEach(c => {
+        const p = document.createElement('button');
+        p.className = 'pill' + (activeCategory === c ? ' active' : '');
+        p.textContent = c;
+        p.onclick = () => { activeCategory = c; renderDungeon(); };
+        pills.appendChild(p);
+
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        catSelect.appendChild(opt);
+      });
+
+      // Checklist items
+      container.innerHTML = '';
+      const visibleCats = activeCategory === 'ALL' ? cats : [activeCategory];
+      visibleCats.forEach(cat => {
+        const catItems = allItems.filter(i => i.category === cat);
+        if (!catItems.length) return;
+        const h = document.createElement('div');
+        h.className = 'category-title';
+        h.textContent = cat;
+        container.appendChild(h);
+
+        catItems.forEach(item => {
+          const isDone = !!dChecks[item.id];
+          const row = document.createElement('div');
+          row.className = 'task-item' + (isDone ? ' done' : '');
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = isDone;
+          cb.onchange = () => {
+            checks[d.id] = checks[d.id] || {};
+            checks[d.id][item.id] = cb.checked;
+            writeJSON(LS_CHECKS, checks);
+            renderDungeon();
+          };
+
+          const body = document.createElement('div');
+          body.className = 'task-body';
+          const badgeClass = item.type === 'need' ? 'need' : 'optional';
+          const badgeLabel = item.type === 'need' ? 'NEED' : 'OPT';
+          body.innerHTML = `<div class="task-title"><span class="badge ${badgeClass}">${badgeLabel}</span>${escapeHtml(item.label)}</div>`;
+          if (item.sublines && item.sublines.length) {
+            const ul = document.createElement('ul');
+            ul.className = 'sublines';
+            item.sublines.forEach(s => {
+              const li = document.createElement('li');
+              li.textContent = s;
+              ul.appendChild(li);
+            });
+            body.appendChild(ul);
+          }
+
+          row.appendChild(cb);
+          row.appendChild(body);
+          container.appendChild(row);
+        });
+      });
+
+      // Stats tab
+      document.getElementById('statsHeading').textContent = `Target Stat Benchmarks — ${d.name}`;
+      statsBody.innerHTML = '';
+      (d.stats || []).forEach(s => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><strong>${escapeHtml(s.role)}</strong></td><td>${escapeHtml(s.hp)}</td><td>${escapeHtml(s.mana)}</td><td>${escapeHtml(s.notes)}</td>`;
+        statsBody.appendChild(tr);
+      });
+    }
+
     function renderCommands() {
-      const container = document.getElementById('commands-container');
-      container.innerHTML = '';
-      const q = cmdQuery.toLowerCase();
-      commands.filter(c => !q || c.code.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)).forEach(c => {
-        const card = document.createElement('div');
-        card.className = 'bg-obsidian-850 border border-obsidian-700 rounded-xl p-4 flex flex-col justify-between gap-2 hover:border-gold-500/50 transition';
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <code class="text-xs sm:text-sm font-mono text-gold-300 bg-obsidian-900 px-2.5 py-1 rounded border border-obsidian-700 break-all">${esc(c.code)}</code>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" class="copy-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-obsidian-800 hover:bg-gold-500 hover:text-obsidian-950 text-slate-200 border border-obsidian-700 transition">Copy</button>
-              ${c.custom ? `<button type="button" class="del-btn px-1.5 py-1 text-xs text-slate-500 hover:text-red-400">✕</button>` : ''}
-            </div>
-          </div>
-          <p class="text-xs text-slate-400 leading-relaxed">${esc(c.desc)}</p>
-        `;
-        card.querySelector('.copy-btn').onclick = () => copyText(c.code);
-        const del = card.querySelector('.del-btn');
-        if (del) del.onclick = () => {
-          commands = commands.filter(x => x.id !== c.id);
-          save(KEYS.commands, commands);
-          renderCommands();
-          toast('Command removed.');
-        };
-        container.appendChild(card);
-      });
+      const q = document.getElementById('cmdSearch').value.toLowerCase().trim();
+      const box = document.getElementById('commandsContainer');
+      box.innerHTML = '';
+      commands
+        .filter(c => !q || c.cmd.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q))
+        .forEach(c => {
+          const card = document.createElement('div');
+          card.className = 'cmd-card';
+          card.innerHTML = `<div><code>${escapeHtml(c.cmd)}</code><div class="small" style="margin-top:4px;">${escapeHtml(c.desc)}</div></div>`;
+          const btn = document.createElement('button');
+          btn.textContent = 'Copy';
+          btn.onclick = () => {
+            navigator.clipboard?.writeText(c.cmd);
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = 'Copy'), 1200);
+          };
+          card.appendChild(btn);
+          box.appendChild(card);
+        });
     }
-    document.getElementById('cmd-search').oninput = (e) => { cmdQuery = e.target.value; renderCommands(); };
-    document.getElementById('toggle-add-cmd-btn').onclick = () => document.getElementById('add-cmd-form-wrap').classList.toggle('hidden');
-    document.getElementById('cancel-add-cmd').onclick = () => document.getElementById('add-cmd-form-wrap').classList.add('hidden');
-    document.getElementById('add-cmd-form').onsubmit = (e) => {
-      e.preventDefault();
-      commands.unshift({
-        id: 'm_' + Date.now(),
-        code: document.getElementById('new-cmd-code').value.trim(),
-        desc: document.getElementById('new-cmd-desc').value.trim(),
-        custom: true
-      });
-      save(KEYS.commands, commands);
-      e.target.reset();
-      document.getElementById('add-cmd-form-wrap').classList.add('hidden');
-      renderCommands();
-      toast('Command saved.');
-    };
 
-    // Render Crash Reports
     function renderCrashes() {
-      const container = document.getElementById('crashes-container');
-      container.innerHTML = '';
+      const box = document.getElementById('crashesContainer');
+      box.innerHTML = '';
       crashes.forEach(c => {
-        const badgeClass = c.status === 'Resolved'
-          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-          : c.status === 'Investigating'
-            ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-            : 'bg-red-500/20 text-red-300 border-red-500/40';
         const card = document.createElement('div');
-        card.className = 'bg-obsidian-850 border border-obsidian-700 rounded-xl p-5 space-y-2.5 shadow-md';
-        card.innerHTML = `
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2 mb-1">
-                <span class="text-xs font-mono text-slate-400">${esc(c.date)}</span>
-                <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${badgeClass}">${esc(c.status)}</span>
-              </div>
-              <h4 class="font-mono text-sm font-semibold text-red-300 break-all">${esc(c.error)}</h4>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" class="toggle-btn px-2.5 py-1 rounded-lg text-xs bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-obsidian-700 transition">${c.status === 'Resolved' ? 'Reopen' : 'Mark Resolved'}</button>
-              <button type="button" class="del-btn px-2 py-1 text-xs text-slate-500 hover:text-red-400">✕</button>
-            </div>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-obsidian-700/60 pt-2.5">${esc(c.notes)}</p>
-        `;
-        card.querySelector('.toggle-btn').onclick = () => {
-          c.status = c.status === 'Resolved' ? 'Open' : 'Resolved';
-          save(KEYS.crashes, crashes);
-          renderCrashes();
-        };
-        card.querySelector('.del-btn').onclick = () => {
-          crashes = crashes.filter(x => x.id !== c.id);
-          save(KEYS.crashes, crashes);
-          renderCrashes();
-          toast('Crash report deleted.');
-        };
-        container.appendChild(card);
-      });
-    }
-    document.getElementById('toggle-add-crash-btn').onclick = () => document.getElementById('add-crash-form-wrap').classList.toggle('hidden');
-    document.getElementById('cancel-add-crash').onclick = () => document.getElementById('add-crash-form-wrap').classList.add('hidden');
-    document.getElementById('add-crash-form').onsubmit = (e) => {
-      e.preventDefault();
-      crashes.unshift({
-        id: 'cr_' + Date.now(),
-        date: document.getElementById('new-crash-date').value.trim(),
-        error: document.getElementById('new-crash-error').value.trim(),
-        status: document.getElementById('new-crash-status').value,
-        notes: document.getElementById('new-crash-notes').value.trim()
-      });
-      save(KEYS.crashes, crashes);
-      e.target.reset();
-      document.getElementById('add-crash-form-wrap').classList.add('hidden');
-      renderCrashes();
-      toast('Crash report logged.');
-    };
-
-    // Render GM Shortcuts
-    function renderGmShortcuts() {
-      const container = document.getElementById('gm-shortcuts-container');
-      container.innerHTML = '';
-      GM_SHORTCUTS.forEach(s => {
-        const card = document.createElement('div');
-        card.className = 'bg-obsidian-900 border border-obsidian-700 rounded-lg p-3 flex items-center justify-between gap-2';
-        card.innerHTML = `
-          <div>
-            <code class="text-xs font-mono text-gold-300 block">${esc(s.code)}</code>
-            <span class="text-[11px] text-slate-400">${esc(s.label)}</span>
-          </div>
-          <button type="button" class="copy-btn px-2.5 py-1 rounded text-xs font-semibold bg-obsidian-800 hover:bg-gold-500 hover:text-obsidian-950 text-slate-200 border border-obsidian-700 transition">Copy</button>
-        `;
-        card.querySelector('.copy-btn').onclick = () => copyText(s.code);
-        container.appendChild(card);
+        card.className = 'crash-card';
+        card.innerHTML = `<div class="crash-meta">${escapeHtml(c.date)}</div><strong>${escapeHtml(c.code)}</strong><div style="margin-top:4px; font-size:0.9rem;">${escapeHtml(c.details)}</div>`;
+        box.appendChild(card);
       });
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      switchTab(localStorage.getItem(KEYS.tab) || 'checklist');
-      renderChecklist();
-      renderCommands();
-      renderCrashes();
-      renderGmShortcuts();
-    });
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    init();
   </script>
 </body>
 </html>
