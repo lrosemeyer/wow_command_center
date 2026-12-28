@@ -281,39 +281,74 @@
       "source": "standard",
       "checklist": [
         {
-          "id": "wc-q-fang",
+          "id": "wc-1",
           "type": "quest",
-          "category": "Quests",
-          "label": "[NEED] Leaders of the Fang",
-          "detail": "Thunder Bluff — starts the main boss kill chain"
+          "category": "1. Crossroads & Barrens Hub",
+          "label": "[NEED] Accept Leaders of the Fang & Serpentbloom (All 5)",
+          "detail": "NPCs: Nalpak (outside WC entrance) & Apothecary Zamah (Thunder Bluff) | Run /p accept * on hub NPCs | Rewards: WC main boss chain + optional herb turn-in"
         },
         {
-          "id": "wc-q-bloom",
+          "id": "wc-2",
           "type": "quest",
-          "category": "Quests",
-          "label": "[OPTIONAL] Serpentbloom",
-          "detail": "Extra turn-in inside Wailing Caverns"
+          "category": "1. Crossroads & Barrens Hub",
+          "label": "[OPTIONAL] Grab Smart Drinks, Deviate Hides & Bungle's quests",
+          "detail": "NPCs: Mebok Mizzyrix (Ratchet) & Bungle Trudgepart (Northern Barrens) | Grab optional Barrens/WC side quests if bag space allows | Check off once logs are updated"
         },
         {
-          "id": "wc-q-side",
-          "type": "quest",
-          "category": "Quests",
-          "label": "[OPTIONAL] Smart Drinks / Deviate Hides",
-          "detail": "Barrens/WC side quests"
-        },
-        {
-          "id": "wc-q-shard",
-          "type": "quest",
-          "category": "Quests",
-          "label": "[OPTIONAL] The Glowing Shard",
-          "detail": "Drops inside Wailing Caverns"
-        },
-        {
-          "id": "wc-g-supplies",
+          "id": "wc-3",
           "type": "prep",
-          "category": "Gear & Supplies",
-          "label": "[NEED] Water/Food, Bandages & Growl OFF",
-          "detail": "Extra mana recovery, bandages for fear/sleep, pet Growl OFF"
+          "category": "1. Crossroads & Barrens Hub",
+          "label": "[NEED] Bank excess cloth & clear 10+ bag slots per bot",
+          "detail": "Use Crossroads/Thunder Bluff bank; run /p s at vendor to clear grays | Keep Silk/Mageweave cloth for 10-12 slot bag upgrades | Check off once bags are ready"
+        },
+        {
+          "id": "wc-4",
+          "type": "prep",
+          "category": "2. Professions, Gear & Supplies",
+          "label": "[NEED] Reach Party Target Levels (Warrior 19-21, Bots 18-20) & Train",
+          "detail": "Run /p trainer learn at class trainers | Priority ranks: Sunder Armor, Revenge, Dispel Magic, Frost Nova/Polymorph | Check off once all 5 are trained"
+        },
+        {
+          "id": "wc-5",
+          "type": "gear",
+          "category": "2. Professions, Gear & Supplies",
+          "label": "[NEED] Verify Level 18-21 Party Stat Benchmarks",
+          "detail": "Warrior: 750-1050 HP | 1100-1500 Armor | Shield + 1H (or 2H cleave) || Rogue/Hunter: 550-750 HP | Agi/Sta greens | Ranged 1000+ ammo || Priest/Mage: 850-1200 Mana | Wand DPS 17.5+ | Dispel/Decurse ready"
+        },
+        {
+          "id": "wc-6",
+          "type": "gear",
+          "category": "2. Professions, Gear & Supplies",
+          "label": "[OPTIONAL] Craft/Equip Bronze Mail & Leather Upgrades",
+          "detail": "BS: Silvered Bronze Breastplate/Leggings (req lvl 16-20) | LW: Hillman's Leather / Dark Leather pieces | GM shortcuts: .additem 11288 (Greater Wand) | .additem 4240 (Woolen Bag)"
+        },
+        {
+          "id": "wc-7",
+          "type": "prep",
+          "category": "2. Professions, Gear & Supplies",
+          "label": "[NEED] Stock Water, Food, Anti-Venom & Heavy Linen/Wool Bandages",
+          "detail": "Mage: conjure fresh Water/Food stacks | First Aid: Heavy Wool Bandages (.additem 3531 20) | Keep Elixir of Minor Fortitude or Minor Defense if available"
+        },
+        {
+          "id": "wc-8",
+          "type": "prep",
+          "category": "3. Bot Macros & Final Setup",
+          "label": "[NEED] Set Bot Strategies, Dispel Focus & Combat Range",
+          "detail": "Priest: /w <Priest> co +heal,-dps | DPS: /p co +dps assist | Ranged spacing: /p @ranged range 14 | Keep AoE off during sleep/root packs"
+        },
+        {
+          "id": "wc-9",
+          "type": "prep",
+          "category": "3. Bot Macros & Final Setup",
+          "label": "[NEED] Toggle Hunter pet Growl OFF & check Loyalty/Happiness",
+          "detail": "Disable Growl autocast before entering cave | Feed pet to green Happy face (125% DPS) | Verify LOS pull & retreat macros"
+        },
+        {
+          "id": "wc-10",
+          "type": "gear",
+          "category": "3. Bot Macros & Final Setup",
+          "label": "[OPTIONAL] Pre-assign WC Loot & Glowing Shard priorities",
+          "detail": "Glowing Shard: drops inside WC (starts quest) | Leather/Mail drops: Warrior tank/DPS & Hunter/Rogue | Cloth/Caster: Priest/Mage | Check off before pulling"
         }
       ],
       "guide": [
@@ -321,13 +356,13 @@
           "id": "wc-1",
           "order": 1,
           "name": "Naralex's Cave",
-          "summary": "Clear the initial Druids/Serpents; watch for Druid of the Fang heals and roots."
+          "summary": "Clear the initial Druids/Serpents; watch for Druid of the Fang heals and roots. LOS-pull tight packs so you don't chain-pull."
         },
         {
           "id": "wc-2",
           "order": 2,
           "name": "Lord Cobrahn",
-          "summary": "First real check—watch poison/sleep mechanics and keep dispel/cleanse ready."
+          "summary": "First real check—watch poison/sleep mechanics and keep dispel/cleanse ready. Top off Warrior before engaging."
         },
         {
           "id": "wc-3",
@@ -345,7 +380,7 @@
           "id": "wc-5",
           "order": 5,
           "name": "Lord Serpentis",
-          "summary": "Watch Lightning Bolt and sleep/disorient effects; burn adds quickly."
+          "summary": "Watch Lightning Bolt and sleep/disorient effects; burn adds quickly and keep ranged bots from pulling extra patrols."
         },
         {
           "id": "wc-6",
