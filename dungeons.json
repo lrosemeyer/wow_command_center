@@ -1,5 +1,6 @@
-{
-  "rfc": {
+[
+  {
+    "id": "rfc",
     "title": "Pre-RFC Gear, Quest & Prep Checklist",
     "categories": [
       "1. Silverpine Forest (Right Now)",
@@ -173,7 +174,8 @@
       }
     ]
   },
-  "wc": {
+  {
+    "id": "wc",
     "title": "Pre-Wailing Caverns Gear, Quest & Prep Checklist (Lvl 15-20)",
     "categories": [
       "1. Silverpine Forest (Right Now)",
@@ -471,4 +473,4 @@
       }
     ]
   }
-}
+]
