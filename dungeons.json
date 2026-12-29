@@ -468,15 +468,6 @@
         ],
         "category": "8. Final WC Setup & Bot Checks",
         "checked": false
-      },
-      {
-        "id": "24",
-        "label": "[SERVER] Clean shutdown reminder after session",
-        "sublines": [
-          "Run .saveall then .server shut 0 (or server shut 1 in mangosd.exe)"
-        ],
-        "category": "8. Final WC Setup & Bot Checks",
-        "checked": false
       }
     ]
   }
