@@ -1,400 +1,483 @@
 {
-  "dungeons": [
-    {
-      "id": "rfc",
-      "name": "Ragefire Chasm",
-      "levelRange": "12-15",
-      "faction": "Horde",
-      "source": "standard",
-      "checklist": [
-        {
-          "id": "rfc-1",
-          "type": "quest",
-          "category": "1. Silverpine Forest",
-          "label": "[NEED] Turn in The Dead Fields & Prove Your Worth",
-          "detail": "NPCs: High Executor Hadrec & Dalar Dawnweaver (The Sepulcher) | Targets: Undead south of Sepulcher + Dalaran Apprentices/Wizards near Ambermill | Check off once both turn-ins award XP (pushing Warrior toward lvl 13)"
-        },
-        {
-          "id": "rfc-2",
-          "type": "quest",
-          "category": "1. Silverpine Forest",
-          "label": "[NEED] Turn in The Engraved Ring -> A Recipe for Death",
-          "detail": "NPC: Apothecary Renferrel (The Sepulcher) — follow entire chain | Rewards: Green Cloth/Leather upgrades for weak armor slots | Check off once rewards are equipped or banked"
-        },
-        {
-          "id": "rfc-3",
-          "type": "prep",
-          "category": "1. Silverpine Forest",
-          "label": "[OPTIONAL] Bank 3-4 stacks Linen (60-80) & 6-9 stacks Wool (120-180)",
-          "detail": "Linen: ~40 for Heavy Linen Bandages + 20-40 for early tailoring/6-slot bags | Wool: 18 for 2x Woolen Shoulders + 45 (5 bags) or 180 (20 full 8-slot bags) | Storage: 10-13 slots across party/Undercity bank; check off at target"
-        },
-        {
-          "id": "rfc-4",
-          "type": "prep",
-          "category": "1. Silverpine Forest",
-          "label": "[OPTIONAL] Sell junk & keep stat greens/recipes",
-          "detail": "At any vendor in The Sepulcher, target vendor and run /p s to clear gray items | Keep +Str/Stam/Agi/Int greens, thread, or tailoring/BS/LW recipes | Check off before taking the road/bat to Undercity"
-        },
-        {
-          "id": "rfc-5",
-          "type": "quest",
-          "category": "2. Undercity",
-          "label": "[NEED] Accept The Power to Destroy... (All 5)",
-          "detail": "NPC: Varimathras (Royal Quarter, Undercity) — target him and run /p accept * | Verify all 5 quest logs list the RFC cultist drop objective | Rewards inside RFC: Gargoyle (War), Dredgemire (Rog/Hun), Ghastly (Pri/Mag) legs"
-        },
-        {
-          "id": "rfc-6",
-          "type": "prep",
-          "category": "2. Undercity",
-          "label": "[NEED] Deposit cloth & clear party bag space at bank",
-          "detail": "Trade Area (center ring, Undercity): bank excess Linen/Wool stacks | Confirm every character has at least 6-8 free bag slots for RFC loot | Check off once bags are cleared"
-        },
-        {
-          "id": "rfc-7",
-          "type": "quest",
-          "category": "2. Undercity",
-          "label": "[OPTIONAL] Complete Mage lvl 10 class quest for Staff",
-          "detail": "NPC: Anastasia Hartwell (Magic Quarter, Undercity) | Select the Staff over the off-hand for Int/Spirit stat stick | Check off once equipped",
-          "defaultChecked": true
-        },
-        {
-          "id": "rfc-8",
-          "type": "quest",
-          "category": "3. Orgrimmar",
-          "label": "[NEED] Accept Slaying the Beast (All 5)",
-          "detail": "NPC: Neeru Fireblade (Cleft of Shadow, Orgrimmar) — run /p accept * | Verify Taragaman the Hungerer kill objective is in all 5 logs | Check off once confirmed"
-        },
-        {
-          "id": "rfc-9",
-          "type": "quest",
-          "category": "3. Orgrimmar",
-          "label": "[NEED] Accept Hidden Enemies chain (All 5)",
-          "detail": "NPC: Thrall (Valley of Wisdom, Orgrimmar) — advance through Skull Rock | Verify all 5 are on the RFC Bazzalan/Jergosh kill step | Rewards: Kris of Orgrimmar / Hammer / Staff / Axe (green RFC weapons)"
-        },
-        {
-          "id": "rfc-10",
-          "type": "quest",
-          "category": "3. Orgrimmar",
-          "label": "[OPTIONAL] Turn in Finding the Antidote",
-          "detail": "NPC: Kor'ghan (Cleft of Shadow, Orgrimmar) | Rewards: Charging Buckler (War shield) / Light Scorpid Armor (Rog/Hun chest) | Check off once reward is equipped"
-        },
-        {
-          "id": "rfc-11",
-          "type": "prep",
-          "category": "3. Orgrimmar",
-          "label": "[OPTIONAL] Repair all gear & buy missing ammo/thread",
-          "detail": "Valley of Strength blacksmith/vendors: target and run /p repair | Buy Coarse/Fine Thread (Tailoring) & Arrows/Bullets if Hunter is under 1000 | Check off once durability is 100%"
-        },
-        {
-          "id": "rfc-12",
-          "type": "quest",
-          "category": "4. Thunder Bluff & Barrens",
-          "label": "[NEED] Accept Searching for the Lost Satchel (All 5)",
-          "detail": "NPC: Rahauro (Elder Rise, Thunder Bluff) — run /p accept * | Verify RFC satchel objective is in all 5 logs (green bracers reward) | Check off once confirmed"
-        },
-        {
-          "id": "rfc-13",
-          "type": "quest",
-          "category": "4. Thunder Bluff & Barrens",
-          "label": "[NEED] Accept Testing an Enemy's Strength (All 5)",
-          "detail": "NPC: Rahauro (Elder Rise, Thunder Bluff) — run /p accept * | Verify RFC trogg kill objective is in all 5 logs | Check off once confirmed"
-        },
-        {
-          "id": "rfc-14",
-          "type": "quest",
-          "category": "4. Thunder Bluff & Barrens",
-          "label": "[OPTIONAL] Turn in The Demon Seed (Barrens)",
-          "detail": "NPC: Ak'Zeloth (Far Watch Post, eastern Barrens border) | Reward: Banshee Armor (Cloth chest for Priest or Mage) | Check off once turned in and equipped"
-        },
-        {
-          "id": "rfc-15",
-          "type": "quest",
-          "category": "4. Thunder Bluff & Barrens",
-          "label": "[OPTIONAL] Turn in Forged Steel (Warrior weapon)",
-          "detail": "Start: Veteran Uzzek (Far Watch Post) -> Thun'grim Firegaze (hill E of Crossroads) | Pick best 1H/2H weapon reward for tanking/cleaving | Check off once equipped"
-        },
-        {
-          "id": "rfc-16",
-          "type": "prep",
-          "category": "4. Thunder Bluff & Barrens",
-          "label": "[OPTIONAL] Unlock Crossroads flight path & fill empty slots",
-          "detail": "Speak to Flight Master (Devrak) at The Crossroads | Check armor/weapon vendors for cheap white/green fillers | Check off when no gray/empty core slots remain"
-        },
-        {
-          "id": "rfc-17",
-          "type": "prep",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[NEED] Reach Warrior 13-14 & Bots 12-13 + Train Spells",
-          "detail": "Visit class trainers in Orgrimmar and run /p trainer learn | Verify all 5 have current spell/ability ranks (e.g. Sunder Armor) | Check off once all 5 are trained"
-        },
-        {
-          "id": "rfc-18",
-          "type": "gear",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[NEED] Verify Notable Party Stats (Level 12-13 Check)",
-          "detail": "Warrior: 420-500 HP | 650-850 Armor | 32-42 Str/Sta | 18-25 Spi | 12+ Wep DPS || Rogue: 300-360 HP | 35-45 Agi | 22-28 Sta | 20-26 Str | 11-14 MH DPS || Hunter: 320-380 HP | 300-380 Mana | 32-42 Agi | 24-30 Sta | 10-13 Ranged DPS || Priest: 260-320 HP | 450-580 Mana | 32-42 Spi | 28-36 Int | 11.3-17.5 Wand DPS || Mage: 250-310 HP | 480-620 Mana | 32-42 Int | 26-34 Spi | 11.3-17.5 Wand DPS"
-        },
-        {
-          "id": "rfc-19",
-          "type": "prep",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[NEED] Stock 1 stack Mage Water/Food, 1000+ Arrows & Pet Food",
-          "detail": "Have Mage conjure fresh Water (Priest/Hunter) & Food (Warrior/Rogue) | Verify Hunter quiver/pouch has 1000+ rounds | Feed The Rake to green Happy face (125% DPS); check off"
-        },
-        {
-          "id": "rfc-20",
-          "type": "prep",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[NEED] Apply bot strategies & combat range 12-15",
-          "detail": "Priest: /w <Priest> co +heal,-dps | DPS: /p co +dps assist (keep AoE off in tight RFC halls) | Ranged spacing: /p @ranged range 12 (avoids Hunter 8-yd dead zone)"
-        },
-        {
-          "id": "rfc-21",
-          "type": "prep",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[NEED] Toggle Hunter pet Growl OFF",
-          "detail": "Disable Growl autocast on the pet bar (or bot pet command) | Prevents pet from ripping aggro off your Warrior on bosses/adds | Check off before first RFC pull"
-        },
-        {
-          "id": "rfc-22",
-          "type": "prep",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[NEED] Set party formation & LOS pull macros",
-          "detail": "Set /p formation arrow or /p @ranged formation far | Verify pull macros work: /p @ranged stay and /p d attack my target | Check off at RFC entrance (Cleft of Shadow, Orgrimmar)"
-        },
-        {
-          "id": "rfc-23",
-          "type": "gear",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[OPTIONAL] Equip Greater Magic Wand on Priest & Mage (lvl 13)",
-          "detail": "Until 13: Lesser Magic Wand (Ench 10, req 5) — .additem 11287 | At 13: Greater Magic Wand (Ench 70, 17.5 DPS) — .additem 11288 | Check off once both casters equip it"
-        },
-        {
-          "id": "rfc-24",
-          "type": "gear",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[OPTIONAL] Equip Double-stitched Woolen Shoulders (Priest & Mage)",
-          "detail": "Tailoring 110 (req lvl 13): 3 Bolts Wool + 2 Coarse Thread each (18 Wool total) | GM shortcut: .additem 4314 | Check off once both casters equip them"
-        },
-        {
-          "id": "rfc-25",
-          "type": "gear",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[OPTIONAL] Equip Warrior Rough Bronze Cuirass & Leggings",
-          "detail": "Blacksmithing 105 (req lvl 11) + Runed Copper Belt/Bracers (BS 70-90) | Optional: Heavy Armor Kits (LW 100) for +16 armor per slot | Check off once Mail core pieces are equipped"
-        },
-        {
-          "id": "rfc-26",
-          "type": "gear",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[OPTIONAL] Equip Rogue & Hunter Fine/Embossed Leather pieces",
-          "detail": "Embossed Boots/Cloak/Vest (LW 55-85, req lvl 8-11) | Fine Leather Gloves/Belt (LW 75-90, req lvl 10-12) | Check off once upgrades are equipped"
-        },
-        {
-          "id": "rfc-27",
-          "type": "gear",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[OPTIONAL] Equip Hunter Rough Boomstick or Ornated Blunderbuss",
-          "detail": "Rough Boomstick (Eng 50, req lvl 5) or vendor gun in Org/Crossroads | Verify ranged weapon skill is leveled enough for clean hits | Check off once equipped"
-        },
-        {
-          "id": "rfc-28",
-          "type": "gear",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[OPTIONAL] Equip 1-4 Woolen Bags (8-slot) on all 5 characters",
-          "detail": "Each bag: 3 Bolts Wool + 1 Fine Thread (45 Wool = 5 bags | 180 Wool = 20 bags) | GM shortcut: .additem 4240 | Check off once bag slots are upgraded"
-        },
-        {
-          "id": "rfc-29",
-          "type": "prep",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[OPTIONAL] Craft 20 Heavy Linen Bandages & Rough Sharpening Stones",
-          "detail": "40 Linen for bandages (First Aid 40) — GM shortcut: .additem 2581 20 | 1 stack Rough Sharpening Stones (BS 1) for +2 Warrior/Rogue weapon damage | Check off once stocked in bags"
-        },
-        {
-          "id": "rfc-30",
-          "type": "prep",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[OPTIONAL] Distribute Arcane Intellect & Fortitude buffs",
-          "detail": "Verify Mage buff on all 5 and Priest buff on all 5 + Hunter pet | Check mana/HP bars before opening pull | Check off right before stepping through portal"
-        },
-        {
-          "id": "rfc-31",
-          "type": "prep",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[OPTIONAL] Set Hearthstone at Orgrimmar or Crossroads inn",
-          "detail": "Target Innkeeper and run /p home (plus bind your Warrior) | Speeds up post-RFC quest turn-ins and repairs | Check off once confirmed"
-        },
-        {
-          "id": "rfc-32",
-          "type": "prep",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[OPTIONAL] Save/test a quick NPC gossip command",
-          "detail": "Test /w <Bot> talk and /w <Bot> talk <#> on any innkeeper/vendor | Useful for multi-step quest givers or vendors | Check off once tested"
-        },
-        {
-          "id": "rfc-33",
-          "type": "gear",
-          "category": "5. Any Zone (Crafts & Final Setup)",
-          "label": "[OPTIONAL] Pre-assign RFC quest reward priorities",
-          "detail": "The Power to Destroy legs: Mail (War), Leather (Rog/Hun), Cloth (Pri/Mag) | Hidden Enemies weapons: Kris (Rog), Axe/Hammer (War), Staff (Mag/Pri) | Check off once party knows who grabs what"
-        }
-      ],
-      "guide": [
-        {
-          "id": "rfc-1",
-          "order": 1,
-          "name": "Entrance & Troggs",
-          "summary": "LOS-pull packs back toward the ramp so you don't drag extra patrols. Let Sunder Armor settle before Rogue/Mage commit."
-        },
-        {
-          "id": "rfc-2",
-          "order": 2,
-          "name": "Searing Blade Cultists",
-          "summary": "Interrupt/burst casters first; watch for Immolate and Fire Shield on Warlocks."
-        },
-        {
-          "id": "rfc-3",
-          "order": 3,
-          "name": "Oggleflint",
-          "summary": "Straight tank-and-spank. Keep him turned away from the melee/bot stack if cleaving, and top off Warrior before finishing."
-        },
-        {
-          "id": "rfc-4",
-          "order": 4,
-          "name": "Taragaman the Hungerer",
-          "summary": "Biggest damage check in RFC. Have Priest pre-shield or stay ready for Uppercut threat drops—keep Taunt / bot assist ready if a ranged bot pulls."
-        },
-        {
-          "id": "rfc-5",
-          "order": 5,
-          "name": "Jergosh the Invoker & Bazzalan",
-          "summary": "Clear surrounding adds first. Kill the Warlock/caster priority target, grab quest drops/items, and check Hidden Enemies turn-in credit."
-        }
-      ]
-    },
-    {
-      "id": "wc",
-      "name": "Wailing Caverns",
-      "levelRange": "17-24",
-      "faction": "Horde",
-      "source": "standard",
-      "checklist": [
-        {
-          "id": "wc-1",
-          "type": "quest",
-          "category": "1. Crossroads & Barrens Hub",
-          "label": "[NEED] Accept Leaders of the Fang & Serpentbloom (All 5)",
-          "detail": "NPCs: Nalpak (outside WC entrance) & Apothecary Zamah (Thunder Bluff) | Run /p accept * on hub NPCs | Rewards: WC main boss chain + optional herb turn-in"
-        },
-        {
-          "id": "wc-2",
-          "type": "quest",
-          "category": "1. Crossroads & Barrens Hub",
-          "label": "[OPTIONAL] Grab Smart Drinks, Deviate Hides & Bungle's quests",
-          "detail": "NPCs: Mebok Mizzyrix (Ratchet) & Bungle Trudgepart (Northern Barrens) | Grab optional Barrens/WC side quests if bag space allows | Check off once logs are updated"
-        },
-        {
-          "id": "wc-3",
-          "type": "prep",
-          "category": "1. Crossroads & Barrens Hub",
-          "label": "[NEED] Bank excess cloth & clear 10+ bag slots per bot",
-          "detail": "Use Crossroads/Thunder Bluff bank; run /p s at vendor to clear grays | Keep Silk/Mageweave cloth for 10-12 slot bag upgrades | Check off once bags are ready"
-        },
-        {
-          "id": "wc-4",
-          "type": "prep",
-          "category": "2. Professions, Gear & Supplies",
-          "label": "[NEED] Reach Party Target Levels (Warrior 19-21, Bots 18-20) & Train",
-          "detail": "Run /p trainer learn at class trainers | Priority ranks: Sunder Armor, Revenge, Dispel Magic, Frost Nova/Polymorph | Check off once all 5 are trained"
-        },
-        {
-          "id": "wc-5",
-          "type": "gear",
-          "category": "2. Professions, Gear & Supplies",
-          "label": "[NEED] Verify Level 18-21 Party Stat Benchmarks",
-          "detail": "Warrior: 750-1050 HP | 1100-1500 Armor | Shield + 1H (or 2H cleave) || Rogue/Hunter: 550-750 HP | Agi/Sta greens | Ranged 1000+ ammo || Priest/Mage: 850-1200 Mana | Wand DPS 17.5+ | Dispel/Decurse ready"
-        },
-        {
-          "id": "wc-6",
-          "type": "gear",
-          "category": "2. Professions, Gear & Supplies",
-          "label": "[OPTIONAL] Craft/Equip Bronze Mail & Leather Upgrades",
-          "detail": "BS: Silvered Bronze Breastplate/Leggings (req lvl 16-20) | LW: Hillman's Leather / Dark Leather pieces | GM shortcuts: .additem 11288 (Greater Wand) | .additem 4240 (Woolen Bag)"
-        },
-        {
-          "id": "wc-7",
-          "type": "prep",
-          "category": "2. Professions, Gear & Supplies",
-          "label": "[NEED] Stock Water, Food, Anti-Venom & Heavy Linen/Wool Bandages",
-          "detail": "Mage: conjure fresh Water/Food stacks | First Aid: Heavy Wool Bandages (.additem 3531 20) | Keep Elixir of Minor Fortitude or Minor Defense if available"
-        },
-        {
-          "id": "wc-8",
-          "type": "prep",
-          "category": "3. Bot Macros & Final Setup",
-          "label": "[NEED] Set Bot Strategies, Dispel Focus & Combat Range",
-          "detail": "Priest: /w <Priest> co +heal,-dps | DPS: /p co +dps assist | Ranged spacing: /p @ranged range 14 | Keep AoE off during sleep/root packs"
-        },
-        {
-          "id": "wc-9",
-          "type": "prep",
-          "category": "3. Bot Macros & Final Setup",
-          "label": "[NEED] Toggle Hunter pet Growl OFF & check Loyalty/Happiness",
-          "detail": "Disable Growl autocast before entering cave | Feed pet to green Happy face (125% DPS) | Verify LOS pull & retreat macros"
-        },
-        {
-          "id": "wc-10",
-          "type": "gear",
-          "category": "3. Bot Macros & Final Setup",
-          "label": "[OPTIONAL] Pre-assign WC Loot & Glowing Shard priorities",
-          "detail": "Glowing Shard: drops inside WC (starts quest) | Leather/Mail drops: Warrior tank/DPS & Hunter/Rogue | Cloth/Caster: Priest/Mage | Check off before pulling"
-        }
-      ],
-      "guide": [
-        {
-          "id": "wc-1",
-          "order": 1,
-          "name": "Naralex's Cave",
-          "summary": "Clear the initial Druids/Serpents; watch for Druid of the Fang heals and roots. LOS-pull tight packs so you don't chain-pull."
-        },
-        {
-          "id": "wc-2",
-          "order": 2,
-          "name": "Lord Cobrahn",
-          "summary": "First real check—watch poison/sleep mechanics and keep dispel/cleanse ready. Top off Warrior before engaging."
-        },
-        {
-          "id": "wc-3",
-          "order": 3,
-          "name": "Lady Anacondra & Lord Pythas",
-          "summary": "Pull cleanly around corners; interrupt heals on Druids of the Fang and avoid chain-CC on tank."
-        },
-        {
-          "id": "wc-4",
-          "order": 4,
-          "name": "Kresh (Optional)",
-          "summary": "Turtle boss near the water; easy XP/loot if bags have room."
-        },
-        {
-          "id": "wc-5",
-          "order": 5,
-          "name": "Lord Serpentis",
-          "summary": "Watch Lightning Bolt and sleep/disorient effects; burn adds quickly and keep ranged bots from pulling extra patrols."
-        },
-        {
-          "id": "wc-6",
-          "order": 6,
-          "name": "Verdan the Everliving",
-          "summary": "Big hits/knockback; keep tank topped off and ranged bots clear of extra packs."
-        },
-        {
-          "id": "wc-7",
-          "order": 7,
-          "name": "Escort Finale (Mutanus the Devourer)",
-          "summary": "Talk to Disciple of Naralex only with full mana/cooldowns. Survive the waves, then burn Mutanus and loot quest head/drops."
-        }
-      ]
-    }
-  ]
+  "rfc": {
+    "title": "Pre-RFC Gear, Quest & Prep Checklist",
+    "categories": [
+      "1. Silverpine Forest (Right Now)",
+      "2. Undercity Stop",
+      "3. Orgrimmar Stop",
+      "4. Thunder Bluff & Barrens Edge",
+      "5. Crafted Gear & Party Supplies",
+      "6. Final RFC Setup"
+    ],
+    "items": [
+      {
+        "id": "1",
+        "label": "Complete The Dead Fields",
+        "sublines": ["Start: High Executor Hadrec (The Sepulcher) — fast XP for lvl 13"],
+        "category": "1. Silverpine Forest (Right Now)",
+        "checked": false
+      },
+      {
+        "id": "2",
+        "label": "Complete Prove Your Worth",
+        "sublines": ["Start: Dalar Dawnweaver (The Sepulcher) — Dalaran Apprentices/Wizards"],
+        "category": "1. Silverpine Forest (Right Now)",
+        "checked": false
+      },
+      {
+        "id": "3",
+        "label": "Complete The Engraved Ring -> A Recipe for Death",
+        "sublines": ["Start: Apothecary Renferrel (The Sepulcher) — green Cloth/Leather upgrades"],
+        "category": "1. Silverpine Forest (Right Now)",
+        "checked": false
+      },
+      {
+        "id": "4",
+        "label": "Collect Linen & Wool cloth drops",
+        "sublines": ["Save for bags, bandages, and Double-stitched Woolen Shoulders"],
+        "category": "1. Silverpine Forest (Right Now)",
+        "checked": false
+      },
+      {
+        "id": "5",
+        "label": "Accept The Power to Destroy... (All 5)",
+        "sublines": ["Varimathras (Royal Quarter, Undercity) — use /p accept * for green RFC legs"],
+        "category": "2. Undercity Stop",
+        "checked": false
+      },
+      {
+        "id": "6",
+        "label": "Finish Mage lvl 10 class quest for Staff",
+        "sublines": ["Pick the Staff over the off-hand for Int/Spirit stat stick"],
+        "category": "2. Undercity Stop",
+        "checked": false
+      },
+      {
+        "id": "7",
+        "label": "Accept Finding the Antidote",
+        "sublines": ["Kor'ghan (Cleft of Shadow) — Charging Buckler (War) / Light Scorpid Armor (Rog/Hun)"],
+        "category": "3. Orgrimmar Stop",
+        "checked": false
+      },
+      {
+        "id": "8",
+        "label": "Accept Slaying the Beast (All 5)",
+        "sublines": ["Neeru Fireblade (Cleft of Shadow) — kill Taragaman the Hungerer"],
+        "category": "3. Orgrimmar Stop",
+        "checked": false
+      },
+      {
+        "id": "9",
+        "label": "Accept Hidden Enemies chain (All 5)",
+        "sublines": ["Thrall (Valley of Wisdom) — rewards green RFC weapons (Kris/Hammer/Staff/Axe)"],
+        "category": "3. Orgrimmar Stop",
+        "checked": false
+      },
+      {
+        "id": "10",
+        "label": "Accept Searching for the Lost Satchel (All 5)",
+        "sublines": ["Rahauro (Elder Rise, Thunder Bluff) — green RFC bracers"],
+        "category": "4. Thunder Bluff & Barrens Edge",
+        "checked": false
+      },
+      {
+        "id": "11",
+        "label": "Accept Testing an Enemy's Strength (All 5)",
+        "sublines": ["Rahauro (Elder Rise, Thunder Bluff) — Trogg kill quest"],
+        "category": "4. Thunder Bluff & Barrens Edge",
+        "checked": false
+      },
+      {
+        "id": "12",
+        "label": "Complete The Demon Seed",
+        "sublines": ["Ak'Zeloth (Far Watch Post) — Banshee Armor for Priest/Mage"],
+        "category": "4. Thunder Bluff & Barrens Edge",
+        "checked": false
+      },
+      {
+        "id": "13",
+        "label": "Complete Forged Steel (Warrior weapon)",
+        "sublines": ["Veteran Uzzek (Far Watch Post) -> Thun'grim Firegaze"],
+        "category": "4. Thunder Bluff & Barrens Edge",
+        "checked": false
+      },
+      {
+        "id": "14",
+        "label": "Grab Crossroads flight path & check vendor fillers",
+        "sublines": ["Fill any remaining gray/white armor or ranged weapon slots"],
+        "category": "4. Thunder Bluff & Barrens Edge",
+        "checked": false
+      },
+      {
+        "id": "15",
+        "label": "Warrior: Rough Bronze Cuirass & Leggings",
+        "sublines": ["Blacksmithing 105 (req lvl 11) + Runed Copper Belt/Bracers"],
+        "category": "5. Crafted Gear & Party Supplies",
+        "checked": false
+      },
+      {
+        "id": "16",
+        "label": "Rogue & Hunter: Fine/Embossed Leather set",
+        "sublines": ["Embossed Boots/Cloak/Vest + Fine Leather Gloves/Belt"],
+        "category": "5. Crafted Gear & Party Supplies",
+        "checked": false
+      },
+      {
+        "id": "17",
+        "label": "Hunter: Rough Boomstick (or Ornated Blunderbuss)",
+        "sublines": ["Plus stock arrows/bullets & pet food (Meat for The Rake)"],
+        "category": "5. Crafted Gear & Party Supplies",
+        "checked": false
+      },
+      {
+        "id": "18",
+        "label": "Priest & Mage: Greater Magic Wand (lvl 13)",
+        "sublines": ["Use Lesser Magic Wand until 13; .additem 11288 for Greater"],
+        "category": "5. Crafted Gear & Party Supplies",
+        "checked": false
+      },
+      {
+        "id": "19",
+        "label": "Priest & Mage: Double-stitched Woolen Shoulders",
+        "sublines": ["Tailoring 110 (req lvl 13) — .additem 4314"],
+        "category": "5. Crafted Gear & Party Supplies",
+        "checked": false
+      },
+      {
+        "id": "20",
+        "label": "Bags, Bandages & Mage Food/Water",
+        "sublines": ["Woolen Bags (.additem 4240), Heavy Linen Bandages, fresh conjured stacks"],
+        "category": "5. Crafted Gear & Party Supplies",
+        "checked": false
+      },
+      {
+        "id": "21",
+        "label": "Verify levels (Warrior 13-14, Bots 12-13)",
+        "sublines": ["Train new ranks at class trainers (/p trainer learn)"],
+        "category": "6. Final RFC Setup",
+        "checked": false
+      },
+      {
+        "id": "22",
+        "label": "Set bot strategies & combat ranges",
+        "sublines": ["Priest: +heal,-dps | DPS: +dps assist | Ranged: range 12-15 inside RFC"],
+        "category": "6. Final RFC Setup",
+        "checked": false
+      },
+      {
+        "id": "23",
+        "label": "Turn Hunter pet Growl OFF",
+        "sublines": ["Confirm pet is fed (green Happy face = 125% DPS)"],
+        "category": "6. Final RFC Setup",
+        "checked": false
+      }
+    ]
+  },
+  "wc": {
+    "title": "Pre-Wailing Caverns Gear, Quest & Prep Checklist (Lvl 15-20)",
+    "categories": [
+      "1. Silverpine Forest (Right Now)",
+      "2. Crossroads & Northern Barrens",
+      "3. Ratchet Stop",
+      "4. Thunder Bluff Stop",
+      "5. Southern Barrens",
+      "6. WC Ridge Alcove (Right Before Entering)",
+      "7. Profession Upgrades (White & Empty Slots)",
+      "8. Final WC Setup & Bot Checks"
+    ],
+    "items": [
+      {
+        "id": "1",
+        "label": "[GEAR] A Recipe for Death",
+        "sublines": [
+          "Who: Apothecary Renferrel (The Sepulcher)",
+          "What: Complete the multi-step apothecary chain",
+          "When: Level 16-18 (knock out now while already in Silverpine)",
+          "Where: Silverpine Forest",
+          "Why: Direct / chain gear (cloth/leather/utility fillers); not a WC prereq"
+        ],
+        "category": "1. Silverpine Forest (Right Now)",
+        "checked": false
+      },
+      {
+        "id": "2",
+        "label": "[OPTIONAL GEAR] Beren's Peril",
+        "sublines": [
+          "Who: Shadow Priest Allister (The Sepulcher)",
+          "What: Defeat Beren",
+          "When: Level 20-21 (skip if still red/orange; return later only if needed)",
+          "Where: Silverpine Forest",
+          "Why: Direct gear (extra upgrade pass); not a WC prereq"
+        ],
+        "category": "1. Silverpine Forest (Right Now)",
+        "checked": false
+      },
+      {
+        "id": "3",
+        "label": "[WC PREREQ] The Forgotten Pools",
+        "sublines": [
+          "Who: Tonga Runetotem (The Crossroads)",
+          "What: Dive to the bubbling fissure at the bottom of the oasis",
+          "When: Level 15-16",
+          "Where: The Forgotten Pools, Northern Barrens",
+          "Why: WC prereq (step 1 of Leaders of the Fang); unlocks The Stagnant Oasis"
+        ],
+        "category": "2. Crossroads & Northern Barrens",
+        "checked": false
+      },
+      {
+        "id": "4",
+        "label": "[WC PREREQ] The Stagnant Oasis",
+        "sublines": [
+          "Who: Tonga Runetotem (The Crossroads)",
+          "What: Inspect the underwater fissure / gather the oasis objective",
+          "When: Level 15-16",
+          "Where: Stagnant Oasis, Barrens",
+          "Why: WC prereq (step 2 of Leaders of the Fang); unlocks Altered Beings"
+        ],
+        "category": "2. Crossroads & Northern Barrens",
+        "checked": false
+      },
+      {
+        "id": "5",
+        "label": "[WC PREREQ] Altered Beings",
+        "sublines": [
+          "Who: Tonga Runetotem -> Hamuul Runetotem / Nara Wildmane (TB handoff)",
+          "What: Collect Altered Snapjaw shells around the oasis",
+          "When: Level 15-17",
+          "Where: Stagnant Oasis -> Northern Barrens",
+          "Why: WC prereq (gates Leaders of the Fang); unlocks in-WC weapon rewards"
+        ],
+        "category": "2. Crossroads & Northern Barrens",
+        "checked": false
+      },
+      {
+        "id": "6",
+        "label": "[GEAR] Centaur Bracers",
+        "sublines": [
+          "Who: Barrens quest giver",
+          "What: Collect centaur bracers while clearing the zone",
+          "When: Level 15-16",
+          "Where: The Barrens",
+          "Why: Direct gear (wrist check for empty/gray bracer slots); not a WC prereq"
+        ],
+        "category": "2. Crossroads & Northern Barrens",
+        "checked": false
+      },
+      {
+        "id": "7",
+        "label": "[GEAR] Hezrul Bloodmark",
+        "sublines": [
+          "Who: Barrens quest giver",
+          "What: Slay Hezrul Bloodmark",
+          "When: Level 18-19 (grab early, finish when passing)",
+          "Where: The Barrens",
+          "Why: Direct gear (rare ring slot); not a WC prereq"
+        ],
+        "category": "2. Crossroads & Northern Barrens",
+        "checked": false
+      },
+      {
+        "id": "8",
+        "label": "[GEAR] Serena Bloodfeather",
+        "sublines": [
+          "Who: Barrens quest giver",
+          "What: Defeat Serena Bloodfeather",
+          "When: Level 20",
+          "Where: The Barrens",
+          "Why: Direct gear (late-pre-WC reward choice); not a WC prereq"
+        ],
+        "category": "2. Crossroads & Northern Barrens",
+        "checked": false
+      },
+      {
+        "id": "9",
+        "label": "[WC PREREQ] Raptor Horns",
+        "sublines": [
+          "Who: Mebok Mizzyrix (Ratchet)",
+          "What: Collect 5 intact raptor horns from Barrens raptors",
+          "When: Level 15-17",
+          "Where: Barrens -> Ratchet",
+          "Why: WC prereq (unlocks Smart Drinks); no direct gear overhaul"
+        ],
+        "category": "3. Ratchet Stop",
+        "checked": false
+      },
+      {
+        "id": "10",
+        "label": "[WC PICKUP] Smart Drinks",
+        "sublines": [
+          "Who: Mebok Mizzyrix (Ratchet)",
+          "What: Collect 6 Wailing Essence from ectoplasm",
+          "When: Level 18-20 (accept after Raptor Horns, finish on run)",
+          "Where: Ratchet / WC approach",
+          "Why: Side WC quest (consumable/XP/rep); no direct gear upgrade"
+        ],
+        "category": "3. Ratchet Stop",
+        "checked": false
+      },
+      {
+        "id": "11",
+        "label": "[WC OPTIONAL] Trouble at the Docks",
+        "sublines": [
+          "Who: Crane Operator Bigglefuzz (Ratchet)",
+          "What: Handle Mad Magglish in the outer tunnel",
+          "When: Level 19-20",
+          "Where: Ratchet -> WC outer tunnels",
+          "Why: Optional WC-adjacent quest; no prereq or gear upgrade"
+        ],
+        "category": "3. Ratchet Stop",
+        "checked": false
+      },
+      {
+        "id": "12",
+        "label": "[WC PREREQ HANDOFF] Leaders of the Fang",
+        "sublines": [
+          "Who: Arch Druid Hamuul Runetotem -> Nara Wildmane (Elder Rise)",
+          "What: Turn in Altered Beings handoff and accept Leaders of the Fang",
+          "When: Level 16-20",
+          "Where: Thunder Bluff",
+          "Why: Required to get Wingblade / Crescent Staff reward after clearing WC"
+        ],
+        "category": "4. Thunder Bluff Stop",
+        "checked": false
+      },
+      {
+        "id": "13",
+        "label": "[WC PICKUP] Serpentbloom",
+        "sublines": [
+          "Who: Apothecary Zamah (Pools of Vision)",
+          "What: Gather Serpentbloom nodes",
+          "When: Level 16-20 (grab during Leaders of the Fang handoff)",
+          "Where: Thunder Bluff / WC approach",
+          "Why: Standalone WC pickup; rewards tie to WC turn-in (Apothecary Gloves)"
+        ],
+        "category": "4. Thunder Bluff Stop",
+        "checked": false
+      },
+      {
+        "id": "14",
+        "label": "[GEAR] Revenge of Gann",
+        "sublines": [
+          "Who: Gann Stonespire",
+          "What: Complete the retaliatory objective",
+          "When: Level 19-20+ (verify DB level gate)",
+          "Where: Southern Barrens",
+          "Why: Direct gear (ring option); not a WC prereq"
+        ],
+        "category": "5. Southern Barrens",
+        "checked": false
+      },
+      {
+        "id": "15",
+        "label": "[WC OPTIONAL] Deviate Hides",
+        "sublines": [
+          "Who: Nalpak (alcove above WC)",
+          "What: Farm 20 Deviate Hides (skip on bots that don't need the grind)",
+          "When: Level 19-20",
+          "Where: Ridge above WC entrance",
+          "Why: Optional WC quest; bag/leggings reward inside/after run"
+        ],
+        "category": "6. WC Ridge Alcove (Right Before Entering)",
+        "checked": false
+      },
+      {
+        "id": "16",
+        "label": "[WC OPTIONAL] Deviate Eradication",
+        "sublines": [
+          "Who: Ebru (alcove above WC)",
+          "What: Clear Deviate mobs tied to the alcove quest",
+          "When: Level 19-20",
+          "Where: Ridge above WC entrance",
+          "Why: Optional WC quest; recipe/clear value (Pattern: Deviate Scale Belt)"
+        ],
+        "category": "6. WC Ridge Alcove (Right Before Entering)",
+        "checked": false
+      },
+      {
+        "id": "17",
+        "label": "[ENCHANTING] Priest: Greater Magic Wand",
+        "sublines": [
+          "Fixes: Empty Ranged slot (req lvl 13, Ench 70 — .additem 11288)",
+          "Batch: Undercity/Orgrimmar bank stop leaving Silverpine",
+          "Why: Biggest single DPS jump; quests won't reliably fill Priest ranged at 15"
+        ],
+        "category": "7. Profession Upgrades (White & Empty Slots)",
+        "checked": false
+      },
+      {
+        "id": "18",
+        "label": "[TAILORING] All 5: Woolen Bags (8-slot)",
+        "sublines": [
+          "Fixes: Bag slots (.additem 4240)",
+          "Batch: Undercity/Orgrimmar bank stop using banked Wool",
+          "Why: Cuts mid-run town resets and holds WC loot/hides"
+        ],
+        "category": "7. Profession Upgrades (White & Empty Slots)",
+        "checked": false
+      },
+      {
+        "id": "19",
+        "label": "[TAILORING] Mage & Priest: Double-stitched Woolen Shoulders + Belt/Boots",
+        "sublines": [
+          "Fixes: Empty Shoulders (.additem 4314), Barbaric Cloth Belt, Native Sash, Reconnaissance Boots",
+          "Batch: Same town/bank stop as Woolen Bags",
+          "Why: Quests skip shoulders at 15 and rarely hit both caster belt + boot slots"
+        ],
+        "category": "7. Profession Upgrades (White & Empty Slots)",
+        "checked": false
+      },
+      {
+        "id": "20",
+        "label": "[LEATHERWORKING] Rogue & Hunter: Fine/Embossed Leather Gloves & Belt",
+        "sublines": [
+          "Fixes: Rough/Battered Leather Gloves & Weathered Belt (+ Armor Kits)",
+          "Batch: Crossroads or Thunder Bluff pass",
+          "Why: Direct Agi/Stam replacement for white hands & waist"
+        ],
+        "category": "7. Profession Upgrades (White & Empty Slots)",
+        "checked": false
+      },
+      {
+        "id": "21",
+        "label": "[BLACKSMITHING] Warrior: Runed Copper / Rough Bronze Mail + Sharpening Stones",
+        "sublines": [
+          "Fixes: White Chainmail Belt + tank mitigation/weapon damage",
+          "Batch: Crossroads or Thunder Bluff pass",
+          "Why: Patches weak waist/armor mitigation when quest rewards miss mail"
+        ],
+        "category": "7. Profession Upgrades (White & Empty Slots)",
+        "checked": false
+      },
+      {
+        "id": "22",
+        "label": "[CHECK] Train spells, clear bags & stock consumables",
+        "sublines": [
+          "Run /p trainer learn, /p s on vendors, confirm 10+ free bag slots",
+          "Stock 1,000+ Hunter ammo, Mage food/water, bandages, and anti-venom"
+        ],
+        "category": "8. Final WC Setup & Bot Checks",
+        "checked": false
+      },
+      {
+        "id": "23",
+        "label": "[CHECK] Bot combat strategies & pet Growl OFF",
+        "sublines": [
+          "Disable Hunter pet Growl autocast so Warrior keeps aggro",
+          "Priest: /w <Priest> co +heal,-dps | Ranged: range 12-15"
+        ],
+        "category": "8. Final WC Setup & Bot Checks",
+        "checked": false
+      },
+      {
+        "id": "24",
+        "label": "[SERVER] Clean shutdown reminder after session",
+        "sublines": [
+          "Run .saveall then .server shut 0 (or server shut 1 in mangosd.exe)"
+        ],
+        "category": "8. Final WC Setup & Bot Checks",
+        "checked": false
+      }
+    ]
+  }
 }
