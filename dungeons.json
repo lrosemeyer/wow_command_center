@@ -242,8 +242,8 @@
         "category": "8. Final WC Setup",
         "detail": "/p trainer learn | /p s | 10+ free slots | /w Priest co +heal,-dps | Pet Growl OFF",
         "defaultChecked": false
-      },
-     ],
+      }
+    ],
     "guide": [
       {
         "order": 1,
